@@ -6,11 +6,6 @@
    Vitruv gehört zum Kontext „Uni“, die Seitenfarbe ist Backstein.
    ============================================================ */
 
-/* Leseschrift für längere Texte (Musterantworten): EB Garamond, lokal,
-   SIL Open Font License (fonts/OFL.txt). Nicht über Google Fonts (DSGVO). */
-@font-face { font-family: "EB Garamond"; font-style: normal; font-weight: 400; font-display: swap; src: url("fonts/eb-garamond-latin-400-normal.woff2") format("woff2"); }
-@font-face { font-family: "EB Garamond"; font-style: italic; font-weight: 400; font-display: swap; src: url("fonts/eb-garamond-latin-400-italic.woff2") format("woff2"); }
-@font-face { font-family: "EB Garamond"; font-style: normal; font-weight: 600; font-display: swap; src: url("fonts/eb-garamond-latin-600-normal.woff2") format("woff2"); }
 
 :root {
   /* Grund */
@@ -27,7 +22,6 @@
 
   /* Schriften */
   --font: "Helvetica Neue", Helvetica, Arial, sans-serif;
-  --serif: "EB Garamond", Garamond, Georgia, serif;
 
   /* Schriftgrößen */
   --t-meta: 11px;   /* Meta, Bildunterschrift, Labels */
@@ -35,7 +29,7 @@
   --t-title: 15px;  /* Titel in Versalien */
   --t-menu: 18px;   /* Menü */
   --t-name: 20px;   /* Name / Logo */
-  --t-read: 17px;   /* Leseschrift (EB Garamond) */
+  --t-read: 15px;   /* längere Antworttexte */
   --t-q: 22px;      /* Kartenfrage */
   --t-big: 56px;    /* große Zahlen (Note, Statistik) */
 
@@ -93,15 +87,6 @@ img, svg { display: block; max-width: 100%; height: auto; }
   line-height: 1.4;
   letter-spacing: 0;
   text-transform: none;
-}
-
-/* Leseschrift */
-.read {
-  font-family: var(--serif);
-  font-size: var(--t-read);
-  line-height: 1.5;
-  hyphens: auto;
-  -webkit-hyphens: auto;
 }
 
 .mono { font-variant-numeric: tabular-nums; }

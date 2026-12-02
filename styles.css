@@ -210,9 +210,8 @@ body { -webkit-tap-highlight-color: transparent; }
 .flashcard-answer {
   margin-top: var(--s-4);
   max-width: 34em;
-  font-family: var(--serif);
   font-size: var(--t-read);
-  line-height: 1.5;
+  line-height: 1.55;
   hyphens: auto;
   -webkit-hyphens: auto;
 }

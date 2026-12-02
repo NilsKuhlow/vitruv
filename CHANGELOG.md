@@ -3,6 +3,15 @@
 Format nach [Keep a Changelog](https://keepachangelog.com/de/1.1.0/),
 Versionierung nach [SemVer](https://semver.org/lang/de/).
 
+## [0.3.1] – 2026-12-02
+
+### Geändert
+- Keine EB Garamond mehr: Musterantworten in Helvetica Neue (15 px),
+  Webfonts entfernt. Garamond bleibt laut Designsystem nur sehr wichtigen,
+  selbstgeschriebenen Texten vorbehalten.
+- Service Worker übernimmt Updates automatisch und lädt die App-Shell am
+  HTTP-Cache vorbei frisch. Cache `vitruv-v6`.
+
 ## [0.3.0] – 2026-12-02 (neue Gestaltung)
 
 ### Geändert
