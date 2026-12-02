@@ -3,6 +3,17 @@
 Format nach [Keep a Changelog](https://keepachangelog.com/de/1.1.0/),
 Versionierung nach [SemVer](https://semver.org/lang/de/).
 
+## [0.3.0] – 2026-12-02 (neue Gestaltung)
+
+### Geändert
+- Gestaltung im Stil von nilskuhlow.com statt „Quiet Precision“: links Name
+  (VITRUV, Backstein) und Menü in Kleinschrift, rechts der Inhalt; mobil
+  einspaltig mit Menü unter dem Namen (keine Tab-Leiste mehr).
+- Eine Akzentfarbe Backstein statt Gelb, Haarlinien statt grauer Flächen,
+  Fächerliste als ruhige Liste, Buttons eckig und kleingeschrieben.
+- Musterantworten in EB Garamond (lokal, SIL OFL) als Leseschrift.
+- App-Icon: Backstein-„V“ auf Weiß. Service Worker Cache `vitruv-v4`.
+
 ## [0.2.0] – 2026-12-02 (3. Semester)
 
 ### Hinzugefügt

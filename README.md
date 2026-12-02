@@ -38,14 +38,18 @@ Fächer eines Semesters zusammen.
 ## Stack
 
 Vanilla HTML/CSS/JS, kein Build, keine Abhängigkeiten. Service Worker + Web App
-Manifest. Fortschritt in `localStorage`. Gestaltung nach dem Design-System
-**Quiet Precision** (Nils Kuhlow). Schrift: Helvetica Neue als Systemschrift
-(auf Apple-Geräten nativ), nicht gebündelt.
+Manifest. Fortschritt in `localStorage`. Gestaltung im Stil von
+**nilskuhlow.com** (Prinzipien nach Mlak Elbuzidi): viel Weiß, links der Name als
+Logo und das Menü in Kleinschrift, rechts der Inhalt. Einzige Farbe ist
+**Backstein** (`#D0806A`, als Schrift `#A8553E`), keine Rundungen, keine
+Schatten. Schrift: Helvetica Neue als Systemschrift, Musterantworten in
+**EB Garamond** als Leseschrift (lokal in `fonts/`).
 
 ```
 index.html        App-Shell, alle Screens
-styles.css        Komponenten im Quiet-Precision-Stil
-colors_and_type.css  Design-Tokens + @font-face (aus dem Design-System)
+styles.css        Raster und Komponenten im Stil von nilskuhlow.com
+colors_and_type.css  Tokens (Palette, Typo, Abstände) + @font-face
+fonts/            EB Garamond (woff2, SIL OFL)
 app.js            Zustand, Leitner-Logik, Navigation, Statistik
 data.js           Fragendatenbank (window.PATHS + window.QUESTIONS)
 sw.js             Service Worker (App-Shell-Cache, data.js stale-while-revalidate)
@@ -98,6 +102,8 @@ in Worten („Abbildung: …“). Buchabbildungen werden bewusst nicht mitgelief
 - **Schrift:** Die App nutzt Helvetica Neue als Systemschrift (auf Apple-Geräten
   nativ vorhanden), sonst Fallback auf Helvetica/Arial/System-Sans. Die
   kommerzielle Helvetica Neue LT Std wird bewusst **nicht** mitgeliefert.
+  Die Leseschrift **EB Garamond** liegt lokal in `fonts/` (SIL Open Font
+  License, siehe `fonts/OFL.txt`) und wird nicht über Google Fonts geladen.
 
 ## Lizenz
 
