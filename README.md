@@ -1,18 +1,26 @@
 # Vitruv
 
 Karteikarten-Lerntool zur Prüfungsvorbereitung im Architekturstudium
-(2. Semester, Hochschule Wismar). Frage lesen, Antwort denken, aufdecken,
+(Hochschule Wismar, ab dem 2. Semester, nach Semester gruppiert). Frage lesen, Antwort denken, aufdecken,
 ehrlich einschätzen. Wiederholung nach dem Leitner-Prinzip: was sitzt, kommt
 seltener, was wackelt, öfter.
 
 ## Fächer
 
-| # | Fach | Inhalt | Karten |
-|---|------|--------|-------:|
-| 01 | Baustofftechnik | Materialkunde und Bauphysik | noch leer |
-| 02 | Baukonstruktion | Tragwerk, Konstruktion, Detail | 111 |
-| 03 | Gebäudelehre | Entwurf, Typologie, Wohnungsbau | 30 |
-| 04 | Städtebau | Stadtraum, Morphologie, Theorie | 86 |
+| Sem. | Fach | Inhalt | Karten |
+|------|------|--------|-------:|
+| 3 | Baukonstruktion und Ausbau | Treppen, Ausbau, Türen, Fenster (PM 11) | 84 |
+| 3 | Gebäudeklimatik + Energie II | Wärmeschutz, Sanierung, Anlagentechnik | noch leer |
+| 3 | Baurecht | BauNVO, Bauplanungsrecht | noch leer |
+| 3 | Städtebau + Gebäudelehre II | Quartier, Entwurf, Landschaft | noch leer |
+| 2 | Baustofftechnik | Materialkunde und Bauphysik | 70 |
+| 2 | Baukonstruktion | Tragwerk, Konstruktion, Detail | 111 |
+| 2 | Gebäudelehre | Entwurf, Typologie, Wohnungsbau | 30 |
+| 2 | Städtebau | Stadtraum, Morphologie, Theorie | 86 |
+
+Startseite, Prüfungsmodus, Suche und Statistik gruppieren die Fächer nach
+Semester; „Semester lernen“ und die Filter „3. Sem.“/„2. Sem.“ fassen alle
+Fächer eines Semesters zusammen.
 
 ## Funktionsweise
 
@@ -60,7 +68,7 @@ Neue Karten in `data.js` im Array `window.QUESTIONS` ergänzen. Schema:
 ```js
 {
   id: "bs001",                 // eindeutig, Präfix je Fach
-  path: "baustofftechnik",     // baustofftechnik | baukonstruktion | gebaeudelehre | staedtebau
+  path: "baustofftechnik",     // id aus window.PATHS, z. B. ausbau | klimatik | baurecht | staedtebau2 | baustofftechnik …
   category: "Bindemittel",     // Abschnitt
   question: "…",
   answer: "Fließtext. \n für Umbruch, '- ' für Stichpunkte, **fett**.",
@@ -69,13 +77,21 @@ Neue Karten in `data.js` im Array `window.QUESTIONS` ergänzen. Schema:
 }
 ```
 
-Baustofftechnik ist als Fach angelegt, aber noch ohne Fragen. Sobald der
-Fragenkatalog vorliegt, einfach Karten mit `path: "baustofftechnik"` ergänzen.
+Fächer stehen in `window.PATHS` mit `{ id, name, desc, semester }`, die
+Semester-Überschriften in `window.SEMESTERS`. Gebäudeklimatik, Baurecht und
+Städtebau + Gebäudelehre II sind als Fächer des 3. Semesters angelegt, aber
+noch ohne Fragen. Sobald Material vorliegt, einfach Karten mit dem passenden
+`path` ergänzen. Ein neues Semester bekommt eine Zeile in `SEMESTERS` und
+Fächer mit `semester: <Nr>`.
+
+Fragen, die im Katalog auf eine Abbildung verweisen, beschreiben die Abbildung
+in Worten („Abbildung: …“). Buchabbildungen werden bewusst nicht mitgeliefert.
 
 ## Inhalte, Schriften und Rechte
 
 - **Fragen** stammen aus den Übungsfragen-Katalogen der Lehrveranstaltungen
-  (Hochschule Wismar). Die Rechte daran liegen bei den jeweiligen Lehrenden.
+  (Hochschule Wismar), u. a. Baukonstruktion PM 10, Baukonstruktion und Ausbau
+  PM 11 (WiSe 26/27). Die Rechte daran liegen bei den jeweiligen Lehrenden.
   Dieses Werkzeug dient der **persönlichen Prüfungsvorbereitung**.
 - **Musterantworten** sind eigenständig formuliert und **ohne Gewähr**.
   Maßgeblich sind Vorlesung, Skript und Norm.

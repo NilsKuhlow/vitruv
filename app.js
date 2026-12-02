@@ -13,6 +13,12 @@ const AHEAD_LIMIT = 20;
 const MIX_LIMIT = 20;
 
 const PATHS = (window.PATHS || []);
+const SEMESTERS = (window.SEMESTERS || {});
+/* semester numbers present in PATHS, newest first */
+const SEM_LIST = [...new Set(PATHS.map(p => p.semester || 0))].sort((a, b) => b - a);
+const semLabel = (n) => SEMESTERS[n] || (n ? `${n}. Semester` : 'Weitere Fächer');
+const semShort = (n) => n ? `${n}. Sem.` : 'Weitere';
+const pathsOfSem = (n) => PATHS.filter(p => (p.semester || 0) === n);
 let QUESTIONS = (window.QUESTIONS || []);
 const Q_BY_ID = {};
 
@@ -104,8 +110,22 @@ function ensureCards() {
 }
 
 /* ---------- queries ---------- */
+/* scope: null/'all' = alle, 'sem:3' = ein Semester, sonst Fach-ID */
 function cardsOfPath(path) {
-  return QUESTIONS.filter(q => !path || q.path === path);
+  if (!path || path === 'all') return QUESTIONS;
+  if (path.startsWith('sem:')) {
+    const ids = new Set(pathsOfSem(+path.slice(4)).map(p => p.id));
+    return QUESTIONS.filter(q => ids.has(q.path));
+  }
+  return QUESTIONS.filter(q => q.path === path);
+}
+/* filter chips: Alle, je Semester ein Sammelchip (bei >1 Semester), dann Fächer mit Karten */
+function scopeOptions() {
+  const opts = [{ id: 'all', name: 'Alle' }];
+  if (SEM_LIST.length > 1) {
+    SEM_LIST.forEach(n => { if (cardsOfPath('sem:' + n).length) opts.push({ id: 'sem:' + n, name: semShort(n) }); });
+  }
+  return opts.concat(PATHS.filter(p => cardsOfPath(p.id).length));
 }
 function dueList(path) {
   const t = dayNum();
@@ -183,29 +203,40 @@ function renderHome() {
   const list = $('#subject-list');
   list.innerHTML = '';
   let totalDue = 0;
-  PATHS.forEach((p, i) => {
-    const qs = cardsOfPath(p.id);
-    const due = dueList(p.id).length;
-    totalDue += due;
-    const pct = pathProgress(p.id);
-    const card = document.createElement('button');
-    card.className = 'subject-card';
-    card.dataset.path = p.id;
-    if (!qs.length) card.disabled = true;
-    card.innerHTML = `
-      <span class="subject-index">${String(i + 1).padStart(2, '0')}</span>
-      <span class="subject-body">
-        <span class="subject-name">${escapeHtml(p.name)}</span>
-        <span class="subject-desc">${escapeHtml(p.desc || '')}</span>
-        <span class="subject-foot">
-          ${qs.length
-            ? `<span class="bar"><span class="bar-fill" style="width:${pct}%"></span></span>
-               <span class="subject-pct">${pct}%</span>`
-            : `<span class="subject-due">Noch keine Fragen</span>`}
-        </span>
-        ${qs.length ? `<span class="subject-due ${due ? 'has-due' : ''}">${due ? due + ' fällig' : 'nichts fällig · ' + qs.length + ' Karten'}</span>` : ''}
-      </span>`;
-    list.appendChild(card);
+  SEM_LIST.forEach(n => {
+    const group = pathsOfSem(n);
+    const semCards = cardsOfPath('sem:' + n).length;
+    if (SEM_LIST.length > 1) {
+      const head = document.createElement('div');
+      head.className = 'sem-head';
+      head.innerHTML = `<p class="label">${escapeHtml(semLabel(n))}</p>` +
+        (semCards ? `<button class="link-btn" data-semlearn="${n}">Semester lernen</button>` : '');
+      list.appendChild(head);
+    }
+    group.forEach((p, i) => {
+      const qs = cardsOfPath(p.id);
+      const due = dueList(p.id).length;
+      totalDue += due;
+      const pct = pathProgress(p.id);
+      const card = document.createElement('button');
+      card.className = 'subject-card';
+      card.dataset.path = p.id;
+      if (!qs.length) card.disabled = true;
+      card.innerHTML = `
+        <span class="subject-index">${String(i + 1).padStart(2, '0')}</span>
+        <span class="subject-body">
+          <span class="subject-name">${escapeHtml(p.name)}</span>
+          <span class="subject-desc">${escapeHtml(p.desc || '')}</span>
+          <span class="subject-foot">
+            ${qs.length
+              ? `<span class="bar"><span class="bar-fill" style="width:${pct}%"></span></span>
+                 <span class="subject-pct">${pct}%</span>`
+              : `<span class="subject-due">Noch keine Fragen</span>`}
+          </span>
+          ${qs.length ? `<span class="subject-due ${due ? 'has-due' : ''}">${due ? due + ' fällig' : 'nichts fällig · ' + qs.length + ' Karten'}</span>` : ''}
+        </span>`;
+      list.appendChild(card);
+    });
   });
   $('#home-due').textContent = totalDue ? `${totalDue} Karten heute fällig` : 'Heute nichts fällig';
   const anyMarked = QUESTIONS.some(q => state.cards[q.id]?.bookmarked);
@@ -233,7 +264,7 @@ function formatDate(s) {
 let session = null; // { queue:[ids], idx, revealed, scope, reviewed, known }
 
 function startSession(scope, mode) {
-  const all = cardsOfPath(scope === 'all' ? null : scope);
+  const all = cardsOfPath(scope);
   if (!all.length) { toast('Für dieses Fach gibt es noch keine Fragen.'); return; }
   let pool;
   if (mode === 'mix') pool = shuffle(all).slice(0, MIX_LIMIT).map(q => q.id);
@@ -243,7 +274,7 @@ function startSession(scope, mode) {
     if (!pool.length) { toast('Noch keine Karten gemerkt.'); return; }
   }
   else { // due
-    pool = shuffle(dueList(scope === 'all' ? null : scope)).map(q => q.id);
+    pool = shuffle(dueList(scope)).map(q => q.id);
   }
   session = { queue: pool, idx: 0, revealed: false, scope, mode, reviewed: 0, known: 0 };
   showScreen('learn');
@@ -379,8 +410,7 @@ function renderExamSetup() {
   $('#exam-result').hidden = true;
   const row = $('#exam-subjects');
   row.innerHTML = '';
-  const opts = [{ id: 'all', name: 'Alle' }].concat(PATHS.filter(p => cardsOfPath(p.id).length));
-  opts.forEach(o => {
+  scopeOptions().forEach(o => {
     const b = document.createElement('button');
     b.className = 'chip' + (o.id === examSubject ? ' is-on' : '');
     b.dataset.examsub = o.id;
@@ -391,7 +421,7 @@ function renderExamSetup() {
 }
 
 function startExam() {
-  const all = cardsOfPath(examSubject === 'all' ? null : examSubject);
+  const all = cardsOfPath(examSubject);
   if (!all.length) { toast('Kein Fach mit Fragen gewählt.'); return; }
   const queue = shuffle(all).slice(0, Math.min(examCount, all.length)).map(q => q.id);
   exam = { queue, idx: 0, revealed: false, scores: [] };
@@ -461,9 +491,7 @@ let browseFilter = { path: 'all', q: '', flag: 'all' };
 function renderBrowse() {
   const chips = $('#filter-chips');
   if (!chips.dataset.built) {
-    const opts = [{ id: 'all', name: 'Alle' }]
-      .concat(PATHS.filter(p => cardsOfPath(p.id).length))
-      .concat([{ id: '__mark', name: 'Gemerkt' }]);
+    const opts = scopeOptions().concat([{ id: '__mark', name: 'Gemerkt' }]);
     chips.innerHTML = '';
     opts.forEach(o => {
       const b = document.createElement('button');
@@ -480,7 +508,7 @@ function applyBrowse() {
   const term = browseFilter.q.trim().toLowerCase();
   let res = QUESTIONS.slice();
   if (browseFilter.path === '__mark') res = res.filter(q => state.cards[q.id]?.bookmarked);
-  else if (browseFilter.path !== 'all') res = res.filter(q => q.path === browseFilter.path);
+  else if (browseFilter.path !== 'all') res = cardsOfPath(browseFilter.path).slice();
   if (term) res = res.filter(q =>
     q.question.toLowerCase().includes(term) ||
     (q.answer || '').toLowerCase().includes(term) ||
@@ -522,15 +550,23 @@ function renderStats() {
   $('#stat-total').textContent = QUESTIONS.length;
 
   const sp = $('#subject-progress'); sp.innerHTML = '';
-  PATHS.forEach(p => {
-    const qs = cardsOfPath(p.id);
-    if (!qs.length) return;
-    const pct = pathProgress(p.id);
-    const row = document.createElement('div');
-    row.className = 'sp-row';
-    row.innerHTML = `<div class="sp-top"><span>${escapeHtml(p.name)}</span><span class="mono">${pct}%</span></div>
-      <span class="bar"><span class="bar-fill" style="width:${pct}%"></span></span>`;
-    sp.appendChild(row);
+  SEM_LIST.forEach(n => {
+    const group = pathsOfSem(n).filter(p => cardsOfPath(p.id).length);
+    if (!group.length) return;
+    if (SEM_LIST.length > 1) {
+      const head = document.createElement('p');
+      head.className = 'label sp-sem';
+      head.textContent = semLabel(n);
+      sp.appendChild(head);
+    }
+    group.forEach(p => {
+      const pct = pathProgress(p.id);
+      const row = document.createElement('div');
+      row.className = 'sp-row';
+      row.innerHTML = `<div class="sp-top"><span>${escapeHtml(p.name)}</span><span class="mono">${pct}%</span></div>
+        <span class="bar"><span class="bar-fill" style="width:${pct}%"></span></span>`;
+      sp.appendChild(row);
+    });
   });
 
   const bd = $('#box-dist'); bd.innerHTML = '';
@@ -670,6 +706,8 @@ function bindEvents() {
       handleAction(actEl.dataset.action);
       return;
     }
+    const semL = e.target.closest('[data-semlearn]');
+    if (semL) { startSession('sem:' + semL.dataset.semlearn, 'due'); return; }
     const subj = e.target.closest('.subject-card');
     if (subj && !subj.disabled) { startSession(subj.dataset.path, 'due'); return; }
 

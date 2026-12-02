@@ -3,6 +3,23 @@
 Format nach [Keep a Changelog](https://keepachangelog.com/de/1.1.0/),
 Versionierung nach [SemVer](https://semver.org/lang/de/).
 
+## [0.2.0] – 2026-12-02 (3. Semester)
+
+### Hinzugefügt
+- Fach **Baukonstruktion und Ausbau** (PM 11, WiSe 26/27) mit **84 Karten**:
+  Treppen, Unterdecken, Böden, nichttragende und versetzbare Wände,
+  Wandbeläge, Bäder und Nassräume, Türen, Fenster. Fragen mit Abbildung
+  beschreiben die Abbildung in Worten. Fachaudit der Musterantworten.
+- Fächer des 3. Semesters als Platzhalter: Gebäudeklimatik + Energie II,
+  Baurecht, Städtebau + Gebäudelehre II.
+- Semester-Gruppierung: Startseite und Statistik nach Semester gegliedert,
+  „Semester lernen“, Filter „3. Sem.“/„2. Sem.“ in Prüfungsmodus und Suche.
+- Datenmodell: `semester` je Fach, `window.SEMESTERS` für die Überschriften.
+
+### Geändert
+- Service Worker Cache `vitruv-v3` (neue App-Shell). Lernfortschritt bleibt
+  erhalten, alte Karten-IDs unverändert.
+
 ## [0.1.0] – 2026-06-16 (Erstaufbau)
 
 ### Hinzugefügt

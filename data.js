@@ -1,30 +1,820 @@
 /* Vitruv — Fragendatenbank. Auto-generiert aus den Übungsfragen-Katalogen.
    Schema: { id, path, category, question, answer, source, sketch }
+   PATHS: { id, name, desc, semester }, SEMESTERS: Semester-Nr. -> Label
    Musterantworten eigenständig formuliert, ohne Gewähr. */
+window.SEMESTERS = {
+  "2": "2. Semester · SoSe 26",
+  "3": "3. Semester · WiSe 26/27"
+};
+
 window.PATHS = [
+  {
+    "id": "ausbau",
+    "name": "Baukonstruktion und Ausbau",
+    "desc": "Treppen, Ausbau, Türen, Fenster",
+    "semester": 3
+  },
+  {
+    "id": "klimatik",
+    "name": "Gebäudeklimatik + Energie II",
+    "desc": "Wärmeschutz, Sanierung, Anlagentechnik",
+    "semester": 3
+  },
+  {
+    "id": "baurecht",
+    "name": "Baurecht",
+    "desc": "BauNVO, Bauplanungsrecht",
+    "semester": 3
+  },
+  {
+    "id": "staedtebau2",
+    "name": "Städtebau + Gebäudelehre II",
+    "desc": "Quartier, Entwurf, Landschaft",
+    "semester": 3
+  },
   {
     "id": "baustofftechnik",
     "name": "Baustofftechnik",
-    "desc": "Materialkunde und Bauphysik"
+    "desc": "Materialkunde und Bauphysik",
+    "semester": 2
   },
   {
     "id": "baukonstruktion",
     "name": "Baukonstruktion",
-    "desc": "Tragwerk, Konstruktion, Detail"
+    "desc": "Tragwerk, Konstruktion, Detail",
+    "semester": 2
   },
   {
     "id": "gebaeudelehre",
     "name": "Gebäudelehre",
-    "desc": "Entwurf, Typologie, Wohnungsbau"
+    "desc": "Entwurf, Typologie, Wohnungsbau",
+    "semester": 2
   },
   {
     "id": "staedtebau",
     "name": "Städtebau",
-    "desc": "Stadtraum, Morphologie, Theorie"
+    "desc": "Stadtraum, Morphologie, Theorie",
+    "semester": 2
   }
 ];
 
 window.QUESTIONS = [
+ {
+  "id": "ba001",
+  "path": "ausbau",
+  "category": "Treppen",
+  "question": "Abbildung: Grundriss einer Treppe in einem rechteckigen Treppenraum. Zwei gerade Läufe liegen nebeneinander und gegenläufig, an den Enden jeweils ein Podest, in der Mitte ein schmales Treppenauge mit umlaufendem Handlauf; die Teile sind mit 1 bis 8 nummeriert. Beschreiben Sie die Treppe. Um welchen Treppentyp, bezogen auf die Geometrie, handelt es sich? Benennen Sie die einzelnen Treppenteile.",
+  "answer": "Es handelt sich um eine **zweiläufige gegenläufige Treppe mit Zwischenpodest** (Halbpodest): Der erste Lauf führt bis zum Zwischenpodest, dort wendet die Laufrichtung um 180°, der zweite Lauf führt parallel zurück zum Geschoss.\nTypische Bezeichnungen der nummerierten Teile:\n- **Podest** (Zwischen- bzw. Geschosspodest): Fläche zum Ausruhen und Wenden, mindestens so tief wie die nutzbare Laufbreite.\n- **Antritt**: erste Stufe eines Laufs, in der Lauflinie mit einem Kreis markiert.\n- **Austritt**: letzte Stufe bzw. Ankunft am Podest, in der Lauflinie mit einer Pfeilspitze markiert.\n- **Treppenlauf / Stufen**: Trittstufen (Auftritt a) und Setzstufen (Steigung s).\n- **Lauflinie**: gedachte Gehlinie, zeigt die Gehrichtung aufwärts.\n- **Treppenauge**: freier Raum zwischen den beiden Läufen.\n- **Stufenvorderkante / Unterschneidung**: Kante, an der Auftritt und Steigung gemessen werden.\n- **Handlauf / Geländer**: am Treppenauge umlaufend.\nHinweis: Die genaue Zuordnung der Ziffern mit der Skriptabbildung abgleichen.",
+  "source": "Baukonstruktion und Ausbau PM 11 · Treppen · Frage 1",
+  "sketch": false
+ },
+ {
+  "id": "ba002",
+  "path": "ausbau",
+  "category": "Treppen",
+  "question": "Wie ändert sich die technische Darstellung einer Treppe im Grundriss, wenn über sie ein weiteres, darüberliegendes Geschoss erschlossen wird? Welche zusätzlichen Informationen sind in einem größeren Maßstab (z. B. 1:50) darzustellen?",
+  "answer": "Im Grundriss wird horizontal etwa 1,00 m über OKFF geschnitten. Führt die Treppe weiter nach oben, wird der aufwärts führende Lauf an der Schnittebene mit einer **schrägen Bruchlinie** abgeschnitten. Darunter sieht man den nach unten führenden Lauf bzw. die Stufen bis zum Podest; Teile oberhalb der Schnittebene entfallen oder werden gestrichelt angedeutet. Im obersten Geschoss erscheint die Treppe dagegen vollständig ohne Bruchlinie mit Geländer an der Deckenöffnung.\n- Die **Lauflinie** läuft durch alle Läufe, Antritt mit Kreis, Pfeil zeigt aufwärts.\n- Gegebenenfalls Kennzeichnung „auf“ und „ab“.\nZusätzlich im Maßstab 1:50:\n- Steigungsverhältnis und Stufenanzahl (z. B. 18 Stg. 17,5/28), **Stufennummerierung**.\n- Nutzbare Laufbreite, Podesttiefe, Treppenauge, Maßketten.\n- Höhenkoten (OKFF, OKRD) an Antritt, Podest und Austritt.\n- Geländer und Handläufe mit Lage, Stufenvorderkanten und Unterschneidung.\n- Konstruktion und Material (Laufplatte, Wangen, Auflager, Belag), Fugen zu Wänden.",
+  "source": "Baukonstruktion und Ausbau PM 11 · Treppen · Frage 2",
+  "sketch": false
+ },
+ {
+  "id": "ba003",
+  "path": "ausbau",
+  "category": "Treppen",
+  "question": "Welche Stufenanzahl ist innerhalb eines Laufes maximal zulässig, z. B. in öffentlichen Gebäuden oder Wohngebäuden mit mehr als zwei Wohneinheiten? Was bedeutet das für einläufige Treppen, die eine große Geschosshöhe überwinden?",
+  "answer": "Nach DIN 18065 sind **höchstens 18 Stufen** pro Lauf zulässig, danach ist ein **Zwischenpodest** anzuordnen. Das Podest dient dem Ausruhen und begrenzt die mögliche Sturzhöhe.\nFolgen für einläufige Treppen bei großer Geschosshöhe:\n- Ab etwa 3,15 m Geschosshöhe (18 × 17,5 cm) braucht auch eine gerade Treppe ein Zwischenpodest. Aus der einläufigen wird eine **gerade zweiläufige Treppe**.\n- Der Grundriss wird deutlich länger: Podestlänge plus zwei Läufe.\n- Alternativ wird die Treppe gewinkelt oder gegenläufig geführt, um Länge zu sparen.\n- Das Podest sollte im Gehrhythmus liegen: Podestlänge ≈ a + n × 63 cm.",
+  "source": "Baukonstruktion und Ausbau PM 11 · Treppen · Frage 3",
+  "sketch": false
+ },
+ {
+  "id": "ba004",
+  "path": "ausbau",
+  "category": "Treppen",
+  "question": "Beschreiben Sie die wesentlichen Faktoren, die die Länge eines Treppenpodestes beeinflussen.",
+  "answer": "Die Podestlänge ergibt sich aus Vorschriften, Gehrhythmus und Nutzung.\n- **Nutzbare Laufbreite**: Das Podest muss mindestens so tief sein wie die nutzbare Laufbreite (DIN 18065).\n- **Gehrhythmus / Schrittmaß**: Bei geraden Treppen mit Zwischenpodest sollte die Podestlänge in den Schritt passen, etwa a + n × 63 cm (z. B. 28 + 63 = 91 cm oder 28 + 2 × 63 = 154 cm), damit man nicht stolpert oder trippelt.\n- **Richtungswechsel**: Bei gegenläufigen Treppen bestimmen die beiden Laufbreiten plus Treppenauge die Podestbreite, die Tiefe muss mindestens der Laufbreite entsprechen.\n- **Türen**: Schlägt eine Tür zur Treppe hin auf, muss das Podest mindestens so tief sein wie die Tür breit ist (Landesbauordnungen). Türen dürfen nicht in den Lauf schlagen.\n- **Transport und Rettung**: Möbel, Krankentrage, Kinderwagen. Bei Barrierefreiheit Bewegungsflächen und durchlaufende Handläufe beachten.\n- **Gestaltung**: Ausblick, Aufenthalt, Belichtung.",
+  "source": "Baukonstruktion und Ausbau PM 11 · Treppen · Frage 4",
+  "sketch": false
+ },
+ {
+  "id": "ba005",
+  "path": "ausbau",
+  "category": "Treppen",
+  "question": "Wodurch drücken sich Komfort und Sicherheit einer Treppe aus? Welche Regeln für die Bemessung von Auftritt und Steigung kennen Sie?",
+  "answer": "Komfort und Sicherheit hängen vor allem von einem **gleichmäßigen, zum Schritt passenden Steigungsverhältnis** ab, außerdem von Laufbreite, Handläufen, rutschhemmendem Belag, gut erkennbaren Stufenkanten, guter Beleuchtung und ausreichender Durchgangshöhe. Alle Stufen eines Laufs müssen gleich hoch und gleich tief sein, schon kleine Abweichungen führen zu Stolperunfällen.\nBemessungsregeln (s = Steigung, a = Auftritt):\n- **Schrittmaßregel**: 2s + a = 59 bis 65 cm, Ideal 63 cm (mittlere Schrittlänge).\n- **Sicherheitsregel**: a + s = 46 cm.\n- **Bequemlichkeitsregel**: a − s = 12 cm.\n- Grenzwerte DIN 18065: Wohngebäude mit bis zu 2 Wohnungen s 14–20 cm, a 23–37 cm; sonstige Gebäude s 14–19 cm, a 26–37 cm.\n- Ideal nach allen Regeln: etwa 17/29.",
+  "source": "Baukonstruktion und Ausbau PM 11 · Treppen · Frage 5",
+  "sketch": false
+ },
+ {
+  "id": "ba006",
+  "path": "ausbau",
+  "category": "Treppen",
+  "question": "Benennen Sie jeweils ein typisches Steigungsverhältnis im Wohnungs- und im Verwaltungsbau.",
+  "answer": "- **Wohnungsbau**: etwa 17,5/28 cm (2 × 17,5 + 28 = 63). Steiler, spart Grundfläche, im Einfamilienhaus auch bis etwa 18–19 cm Steigung.\n- **Verwaltungsbau bzw. öffentliche Gebäude**: etwa 16/31 cm (2 × 16 + 31 = 63) oder 17/29 cm. Flacher und bequemer, für viele Nutzer und als Rettungsweg geeignet.\nZum Vergleich: Außentreppen und repräsentative Treppen noch flacher, etwa 14–15/33–35 cm.",
+  "source": "Baukonstruktion und Ausbau PM 11 · Treppen · Frage 6",
+  "sketch": false
+ },
+ {
+  "id": "ba007",
+  "path": "ausbau",
+  "category": "Treppen",
+  "question": "Sie haben eine Geschosshöhe von 320 cm zu überwinden. Laut Treppenregel ergeben sich 19 Steigungen. Laut Richtlinie müssen Sie ein Podest einfügen, wollen aber einen geradlinigen, einläufigen Treppenlauf. Erläutern Sie zwei grundsätzlich gegensätzliche Ansätze, das Problem gestalterisch adäquat zu lösen.",
+  "answer": "320 cm / 19 = 16,8 cm Steigung, Auftritt etwa 29 cm. Da mehr als 18 Stufen vorliegen, ist ein Zwischenpodest Pflicht. Die Treppe bleibt trotzdem gerade, als gerade zweiläufige Treppe in einer Flucht.\nZwei gegensätzliche Ansätze:\n- **Podest betonen**: Das Podest wird als eigenständiger Ort inszeniert, etwa als Zäsur mit Fenster oder Ausblick, als Aufweitung oder mit Materialwechsel. Die Treppe zerfällt bewusst in zwei Läufe, das Podest wird zum Aufenthalts- und Wendepunkt.\n- **Podest integrieren / verschleifen**: Das Podest wird so unauffällig wie möglich in den durchgehenden Lauf eingebunden, als langer Auftritt im Gehrhythmus (Länge = a + n × 63 cm). Unterseite, Wange und Handlauf laufen ohne Bruch durch, die Treppe wirkt weiter wie ein Lauf.\nMögliche Zahlen: 9 + 10 Steigungen, Podestlänge z. B. 29 + 63 = 92 cm oder 29 + 2 × 63 = 155 cm.",
+  "source": "Baukonstruktion und Ausbau PM 11 · Treppen · Frage 7",
+  "sketch": false
+ },
+ {
+  "id": "ba008",
+  "path": "ausbau",
+  "category": "Treppen",
+  "question": "Wie groß ist laut Richtlinie die minimale Durchgangshöhe unter dem darüberliegenden Treppenlauf bzw. der Podestunterkante? Unter welchen geometrischen Annahmen wird diese gemessen?",
+  "answer": "Die lichte **Durchgangshöhe muss mindestens 2,00 m** betragen (DIN 18065). In Wohngebäuden mit bis zu 2 Wohnungen und bei Nebentreppen sind Ausnahmen möglich.\nMessung:\n- **Lotrecht** von der Oberfläche der Stufe, gemessen an der **Stufenvorderkante**, bzw. von der Podestoberfläche,\n- bis zur Unterkante des darüberliegenden Bauteils (Laufplatte, Podest, Unterzug, Deckenrand),\n- über die gesamte nutzbare Laufbreite, nicht nur auf der Lauflinie.\nPraktisch kritisch sind der Deckendurchbruch am Antritt und bei Spindel- und Wendeltreppen die Stelle eine Umdrehung tiefer.",
+  "source": "Baukonstruktion und Ausbau PM 11 · Treppen · Frage 8",
+  "sketch": false
+ },
+ {
+  "id": "ba009",
+  "path": "ausbau",
+  "category": "Treppen",
+  "question": "Abbildung: vier schematische Querschnitte von Treppenstufen. Oben links: Stufe zwischen zwei seitlichen Trägern; oben rechts: Stufe einseitig in eine Wand eingespannt; unten links: Stufe liegt auf zwei Trägern darunter auf; unten rechts: Stufe seitlich an einer runden Stütze (Spindel) befestigt. Benennen Sie die Treppenbauarten und erläutern Sie ihr Tragverhalten.",
+  "answer": "- **Wangentreppe (eingeschobene Stufen)**: Die Stufen liegen zwischen zwei Wangen, eingenutet oder auf Konsolen. Die Stufe wirkt als Einfeldträger quer zur Laufrichtung, die Wangen tragen als schräge Biegeträger zu den Auflagern. Bei Wandwangen kann eine Wange auch durch die Wand ersetzt sein.\n- **Kragstufentreppe (eingespannte Stufen)**: Die Stufe ist einseitig in die Wand eingespannt und kragt frei aus. Das Einspannmoment muss die Wand aufnehmen, ausreichende Auflast bzw. Wanddicke ist nötig. Elegant und leicht, aber statisch und schalltechnisch anspruchsvoll.\n- **Aufgesattelte Treppe / Holmtreppe**: Die Stufen liegen oben auf zwei Holmen (bzw. Sattelwangen). Die Stufe ist ein Einfeldträger mit Kragenden, die Holme tragen als schräge Balken.\n- **Spindeltreppe**: Die Stufen sind an einer zentralen Spindel eingespannt (Kragarm) oder stützen sich zusätzlich außen auf eine Wand bzw. Außenwange. Die Spindel nimmt Normalkraft und Biegung auf.\nWeitere Bauart: **Laufplattentreppe** (Stahlbeton, die Laufplatte spannt in Laufrichtung zwischen Podesten).",
+  "source": "Baukonstruktion und Ausbau PM 11 · Treppen · Frage 9",
+  "sketch": true
+ },
+ {
+  "id": "ba010",
+  "path": "ausbau",
+  "category": "Treppen",
+  "question": "Abbildung: drei Längsschnitte eines einläufigen Treppenlaufs, der unten auf einer Decke aufliegt und oben an einer Decke bzw. einem Podest ankommt; die Lauf-Enden sind jeweils unterschiedlich ausgebildet (stumpf an der Decke, mit oben aufliegendem Absatz, mit abgesetztem Auflager). Benennen Sie die Konstruktionsweisen der Auflagersysteme und erläutern Sie die Aufnahme der auftretenden Kräfte.",
+  "answer": "Ein schräger Lauf wirkt als **schräger Einfeldträger**. Die lotrechten Lasten erzeugen Auflagerkräfte. Je nach Ausbildung der Auflager entstehen zusätzlich **Horizontalkräfte (Schub)** in Laufrichtung.\nTypische Auflagersysteme:\n- **Lauf stumpf gegen bzw. unter die Decke geführt** (schräges Auflager): Auf der schrägen Kontaktfläche entsteht eine schräge Auflagerkraft, deren Horizontalanteil die Decke bzw. ein Gegenlager aufnehmen muss. Ohne Festhaltung würde der Lauf abgleiten.\n- **Lauf mit oben aufliegendem Absatz bzw. Nase** (aufgehängt): Der horizontale Absatz liegt auf der Deckenoberseite bzw. Podestkante auf, die Last wird lotrecht eingeleitet. Ein Lager kann als Gleitlager ausgebildet werden (statisch bestimmt, kein Zwang).\n- **Lauf mit abgesetztem, horizontalem Auflager** (Konsole, Ausklinkung): Der Lauf liegt mit waagerechter Fläche auf einer Konsole oder Nocke. Rein lotrechte Lasteinleitung, gut für **Elastomerlager** (Trittschalltrennung) und Fertigteilläufe.\nMerksatz: Ein Lager fest, ein Lager horizontal verschieblich. Horizontalkräfte entstehen nur dort, wo Auflagerflächen nicht waagerecht sind oder beide Lager unverschieblich festgehalten werden.",
+  "source": "Baukonstruktion und Ausbau PM 11 · Treppen · Frage 10",
+  "sketch": true
+ },
+ {
+  "id": "ba011",
+  "path": "ausbau",
+  "category": "Treppen",
+  "question": "Worin unterscheidet sich eine Wendeltreppe von einer Spindeltreppe hinsichtlich Konstruktion und Begehbarkeit? Was ist bei der Entwicklung der Lauflinie im Zusammenhang mit Auftritt, Steigung und Etagenhöhe hinsichtlich der Durchgangshöhe besonders zu beachten? Wie lässt sich auf die Problematik einwirken?",
+  "answer": "- **Spindeltreppe**: Die Stufen sind an einer zentralen Spindel befestigt, es gibt **kein Treppenauge**. Innen geht der Auftritt gegen null, begehbar ist nur der äußere Bereich. Platzsparend, aber unbequem, Transport kaum möglich.\n- **Wendeltreppe**: Die Stufen laufen um ein **offenes Treppenauge** und liegen innen auf einer Innenwange (bzw. Ringwange). Größerer Durchmesser, auch innen nutzbarer Auftritt, deutlich bequemer.\nLauflinie und Durchgangshöhe:\n- Die Lauflinie liegt etwa in der Mitte der nutzbaren Laufbreite. Auf ihr muss der Auftritt die Schrittmaßregel erfüllen, dadurch ist die Stufenanzahl pro Umdrehung festgelegt.\n- Kritisch: Nach einer vollen Umdrehung (360°) steht man unter der eigenen Treppe. Die Höhe einer Umdrehung (Steigungen pro 360° × s) minus Stufen- bzw. Konstruktionsdicke muss **mindestens 2,00 m** ergeben.\n- Bei kleinen Durchmessern liegen viele Stufen auf 360°, die Höhe pro Umdrehung reicht dann oft nicht.\nGegenmaßnahmen:\n- Durchmesser vergrößern, also längere Lauflinie mit mehr Stufen pro Umdrehung,\n- etwas größere Steigung wählen (im zulässigen Rahmen),\n- die Treppe nicht vollständig drehen lassen (z. B. 270° statt 360°), Antritt und Austritt versetzen,\n- dünne Stufen bzw. schlanke Konstruktion, Deckenöffnung passend legen.",
+  "source": "Baukonstruktion und Ausbau PM 11 · Treppen · Frage 11",
+  "sketch": false
+ },
+ {
+  "id": "ba012",
+  "path": "ausbau",
+  "category": "Treppen",
+  "question": "Abbildung: Schnitt durch den Übergang eines Treppenlaufs zu einem Podest mit eingezeichneter Knicklinie der Laufuntersicht und dem Handlauf; an Lauf-Anfang und -Ende sind mit Fragezeichen Sprünge in Handlauf bzw. Untersicht markiert. Beschreiben Sie das geometrische Problem bzw. die Probleme der Treppe und machen Sie einen Vorschlag zur Verbesserung.",
+  "answer": "Problem: Antritt bzw. Austritt der Läufe liegen genau an der Podestkante bzw. Knicklinie. Dadurch\n- springt der **Handlauf**: Die geneigte Handlauflinie (90 cm über Stufenvorderkante) trifft nicht auf die Höhe des Podesthandlaufs, es entsteht ein senkrechter Versatz bzw. Knick (h = 90 + (s − z));\n- treffen sich die **Laufuntersichten** von Lauf und Podest nicht in einer sauberen Knicklinie. Die Unterseite bekommt einen Absatz oder eine unschöne Verschneidung.\nVerbesserung:\n- **Stufen versetzen**: Die Antrittsstufe des folgenden Laufs wird gegenüber der Austrittsstufe um eine Auftrittsbreite (bzw. um das Maß v) versetzt. Handlauf und Untersicht laufen dann ohne Sprung durch und knicken in einer gemeinsamen Linie.\n- Alternativ das Podest um einen halben bis ganzen Auftritt verlängern oder den Handlauf am Podest mit einem Krümmling bzw. einer Überhöhung ausführen.",
+  "source": "Baukonstruktion und Ausbau PM 11 · Treppen · Frage 12",
+  "sketch": true
+ },
+ {
+  "id": "ba013",
+  "path": "ausbau",
+  "category": "Treppen",
+  "question": "Abbildung: Zweiläufige Treppe zwischen zwei Treppenhauswänden; daneben ein Längsschnitt eines Laufs, der als durchgehendes Bauteil von Podest zu Podest spannt und an beiden Enden punktuell aufliegt. Beschreiben Sie die Konstruktion in Bezug auf Spannrichtung und Bauteillänge. Welche Alternativen kennen Sie?",
+  "answer": "Der Lauf ist als **Laufplatte in Laufrichtung gespannt**: ein schräges Bauteil, das von Podest zu Podest bzw. von Podest zur Decke spannt und an seinen Enden aufliegt. Die Spannweite entspricht der vollen Lauflänge im Grundriss, das Bauteil ist entsprechend lang und dick und wird oft als Fertigteillauf ausgeführt.\nAlternativen:\n- **Querspannung**: Die Stufen bzw. der Lauf spannen quer zwischen den Treppenhauswänden oder zwischen zwei Wangen. Sehr kurze Spannweite (Laufbreite), dünne Stufen, aber die Wände müssen tragen.\n- **Kragstufen**: einseitig in der Wand eingespannt, freie Seite zum Auge.\n- **Podeste in Querrichtung** zwischen den Treppenhauswänden gespannt, die Läufe kurz zwischen die Podeste eingehängt.\n- **Wangen- bzw. Holmtreppe**: Wangen spannen in Laufrichtung, die Stufen quer dazwischen.\n- **Faltwerk** (gefaltete Platte): Stufen als statisch wirksame Faltung.",
+  "source": "Baukonstruktion und Ausbau PM 11 · Treppen · Frage 13",
+  "sketch": false
+ },
+ {
+  "id": "ba014",
+  "path": "ausbau",
+  "category": "Treppen",
+  "question": "Beschreiben Sie eine Möglichkeit, bei Treppen die Entkopplung gegen Körperschallübertragung sicherzustellen.",
+  "answer": "Körperschall (Trittschall) wird über starre Verbindungen von Lauf und Podest in Wände und Decken weitergeleitet. Abhilfe ist eine **elastische Trennung aller Kontaktstellen**:\n- Lauf bzw. Podest auf **Elastomerlager** setzen (z. B. Trittschalldämmelemente wie Schöck Tronsole), sowohl an den Podestauflagern als auch am Übergang Lauf–Podest.\n- Zur Treppenhauswand eine **umlaufende Fuge** von etwa 1–2 cm, gefüllt mit Mineralwolle bzw. Fugenprofil. Keine starre Verbindung durch Putz, Fliesensockel oder Mörtel.\n- Alternativ Podeste mit schwimmendem Estrich, Läufe elastisch aufgelagert.\n- Bei Holz- und Stahltreppen elastische Zwischenlagen an den Befestigungspunkten.\nZiel: Anforderungen der **DIN 4109** an den Trittschallschutz von Treppen einhalten. Schallbrücken (Mörtelreste, Schrauben) vermeiden.",
+  "source": "Baukonstruktion und Ausbau PM 11 · Treppen · Frage 14",
+  "sketch": true
+ },
+ {
+  "id": "ba015",
+  "path": "ausbau",
+  "category": "Treppen",
+  "question": "Was ist bei der Planung von Treppengeländern zu beachten, wenn mit der Anwesenheit von unbeaufsichtigten Kleinkindern zu rechnen ist?",
+  "answer": "Das Geländer darf **nicht zum Klettern verleiten** und keine Öffnungen haben, durch die ein Kind hindurchfallen oder steckenbleiben kann (DIN 18065, Landesbauordnungen):\n- **Öffnungen höchstens 12 cm** in jeder Richtung (Prüfkugel bzw. -würfel 12 cm), auch zwischen Geländer und Stufe.\n- Horizontaler Abstand zwischen Geländer und Treppenlauf (Stufenvorderkante bzw. Wange) **höchstens 6 cm**.\n- **Keine leiterartigen**, horizontalen Füllstäbe oder Zwischengurte, sondern senkrechte Stäbe, geschlossene Füllungen oder Glas.\n- Mindesthöhe: in der Regel 90 cm, bei Absturzhöhen über 12 m 110 cm (Landesbauordnung beachten).\n- Ausreichende Belastbarkeit gegen Horizontallasten.",
+  "source": "Baukonstruktion und Ausbau PM 11 · Treppen · Frage 15",
+  "sketch": false
+ },
+ {
+  "id": "ba016",
+  "path": "ausbau",
+  "category": "Treppen",
+  "question": "Sie kommen bei einer Wohnhaussanierung nicht umhin, die Treppe mit einer Viertelwendelung anzulegen. Worauf ist beim Verzug der Stufen zu achten? Erläutern Sie die wesentlichen Einflussfaktoren und Regeln beim Verziehen.",
+  "answer": "Beim Verziehen werden die Stufen im Wendebereich keilförmig, damit man auf der Lauflinie gleichmäßig gehen kann.\nRegeln und Einflussfaktoren:\n- Auf der **Lauflinie** ist der Auftritt bei allen Stufen gleich groß, auch in der Verziehung, damit der Gehrhythmus konstant bleibt.\n- **Mindestauftritt an der Innenseite**: Nach DIN 18065 in Wohngebäuden mit bis zu 2 Wohnungen mindestens 5 cm, sonst mindestens 10 cm (gemessen in der Gehbereichsgrenze bzw. an der Innenwange).\n- Die Verziehung auf **mehrere Stufen verteilen** und schon vor dem Wendebereich beginnen. Die Auftrittsbreite an der Innenwange nimmt dabei gleichmäßig ab. Keine einzelne „Spitzstufe“.\n- Die **Innenwange** soll stetig und ohne Knick verlaufen (Abwicklung prüfen).\n- Einflussfaktoren: Laufbreite, Lage der Lauflinie, Wangenradius bzw. Treppenauge, Steigungsverhältnis, verfügbarer Grundriss.\n- Ausreichende Laufbreite einplanen, damit der innere Bereich noch begehbar bleibt.",
+  "source": "Baukonstruktion und Ausbau PM 11 · Treppen · Frage 16",
+  "sketch": false
+ },
+ {
+  "id": "ba017",
+  "path": "ausbau",
+  "category": "Treppen",
+  "question": "Welche Arten des Treppenverzugs kennen Sie? Nennen Sie zwei unterschiedliche Verfahren und erläutern Sie kurz die geometrischen Grundlagen für die Konstruktion.",
+  "answer": "Ziel aller Verfahren: gleicher Auftritt auf der Lauflinie, stetig abnehmender Auftritt an der Innenwange, ohne Knick in der Wangenlinie.\n- **Abwicklungsverfahren**: Die Innenwange wird in die Ebene abgewickelt (Stufenhöhen als Raster). Die Stufenkanten an der Innenwange werden so festgelegt, dass die abgewickelte Wangen-Unterlinie eine stetige Kurve ergibt. Die Teilpunkte überträgt man in den Grundriss und verbindet sie mit den gleichmäßigen Teilpunkten auf der Lauflinie.\n- **Winkel- bzw. Proportionalteilung** (Teilungs- oder Fluchtpunktmethode): Im Grundriss werden die Stufenteilungen der Innenwange über ein Hilfsdreieck bzw. proportionale Strahlen so verteilt, dass die Auftrittsbreiten an der Innenwange gleichmäßig ab- und wieder zunehmen. Die Stufenkanten laufen durch die Teilpunkte auf der Lauflinie.\n- Weitere: **Kreisbogenmethode**, bei der die Stufenkanten auf einen Kreisbogen bzw. Fluchtpunkte ausgerichtet werden.\nUnterscheidung nach Art: viertelgewendelt, halbgewendelt, am Antritt bzw. Austritt verzogen, verzogen mit Podest.",
+  "source": "Baukonstruktion und Ausbau PM 11 · Treppen · Frage 17",
+  "sketch": true
+ },
+ {
+  "id": "ba018",
+  "path": "ausbau",
+  "category": "Unterdecken",
+  "question": "Nennen Sie einen typischen Einsatzbereich von Unterdecken. Was ist in Bezug auf den Platzbedarf zu beachten?",
+  "answer": "Typisch: **Büro- und Verwaltungsbau**. Der Deckenhohlraum nimmt Lüftungskanäle, Elektro- und Datenleitungen, Sprinkler und Leuchten auf. Weitere Gründe: Raumakustik, Brandschutz, Höhenausgleich, Gestaltung.\nPlatzbedarf:\n- Die **Abhängehöhe** ergibt sich aus der größten Installation (Lüftungskanäle oft 30–50 cm) plus Kreuzungen, Gefälle von Leitungen und Unterkonstruktion (etwa 5–10 cm).\n- Die **lichte Raumhöhe** muss trotzdem eingehalten werden (Arbeitsstätten je nach Raumgröße z. B. 2,50 m und mehr), deshalb Geschosshöhe größer planen.\n- Unterzüge und Installationskreuzungen früh koordinieren.",
+  "source": "Baukonstruktion und Ausbau PM 11 · Unterdecken · Frage 18",
+  "sketch": false
+ },
+ {
+  "id": "ba019",
+  "path": "ausbau",
+  "category": "Unterdecken",
+  "question": "Was ist in Bezug auf die Zugänglichkeit des Deckenhohlraums zu beachten?",
+  "answer": "Installationen im Deckenhohlraum müssen **gewartet, geprüft und nachgerüstet** werden können.\n- Bei **fugenlosen Decken** (Gipsplatten) sind **Revisionsöffnungen** an allen wartungsrelevanten Stellen nötig: Brandschutzklappen, Ventile, Volumenstromregler, Abzweigdosen.\n- Bei Plattendecken (Raster, Kassetten) sind die Elemente demontierbar, der Hohlraum ist überall zugänglich.\n- Revisionsklappen bei Brandschutzanforderungen mit **gleicher Feuerwiderstandsklasse** wie die Decke.\n- Lage und Größe der Klappen gestalterisch ins Fugen- und Leuchtenraster einplanen.",
+  "source": "Baukonstruktion und Ausbau PM 11 · Unterdecken · Frage 19",
+  "sketch": false
+ },
+ {
+  "id": "ba020",
+  "path": "ausbau",
+  "category": "Unterdecken",
+  "question": "Abbildung: Schnitt durch eine abgehängte, fugenlose Unterdecke unter einer Massivdecke: Deckendübel und Abhänger, daran ein Grundprofil, quer darunter ein Tragprofil, unten Gipsplatten mit Schrauben; Teile nummeriert. Beschreiben Sie den Standard-Aufbau und die Aufgaben der einzelnen Elemente.",
+  "answer": "Aufbau von oben nach unten:\n- **Verankerung**: zugelassener Deckendübel (Metall, bei Brandschutz Pflicht) in der Rohdecke, leitet die Last in die Decke ein.\n- **Abhänger** (Nonius- oder Schnellabhänger, Draht mit Feder): verbindet Decke und Unterkonstruktion, über ihn wird die Höhe justiert.\n- **Grundprofil** (CD-Profil 60/27, Achsabstand etwa 1 m): primäre Tragebene, hängt an den Abhängern.\n- **Tragprofil** (CD 60/27, Achsabstand etwa 40–50 cm, quer darunter), mit **Kreuzverbindern** am Grundprofil befestigt: trägt die Platten und gibt das Schraubraster vor.\n- **Randprofil** (UD-Profil) an den Wänden.\n- **Beplankung**: Gipsplatten (12,5 mm) mit Schnellbauschrauben quer zu den Tragprofilen, Stöße versetzt.\n- **Verspachtelung** der Fugen und Schraubköpfe (Qualitätsstufe Q1 bis Q4), so entsteht eine fugenlose Fläche.",
+  "source": "Baukonstruktion und Ausbau PM 11 · Unterdecken · Frage 20",
+  "sketch": true
+ },
+ {
+  "id": "ba021",
+  "path": "ausbau",
+  "category": "Unterdecken",
+  "question": "Beschreiben Sie zwei Beispiele für Deckensysteme aus Plattenbekleidungen. In welchen Aspekten unterscheiden sie sich?",
+  "answer": "- **Mineralfaser-Rasterdecke (Einlegedecke)**: Platten etwa 600 × 600 mm werden in sichtbare T-Schienen eingelegt. Preiswert, jede Platte herausnehmbar, akustisch wirksam, aber deutliches Rasterbild mit sichtbaren Profilen.\n- **Metall-Kassettendecke (Klemm- bzw. Einhängedecke)**: Stahl- oder Aluminiumkassetten, oft gelocht mit Akustikvlies, werden verdeckt in Klemm- oder Einhängeschienen befestigt. Hochwertige, ruhige Optik mit feinen Fugen, robust, ebenfalls demontierbar, teurer.\nWeitere: Bandrasterdecke, Holz- oder Lamellendecke, Paneeldecke.\nUnterschiede:\n- Sichtbarkeit der Unterkonstruktion und Fugenbild,\n- Revisionierbarkeit,\n- Akustik (Lochanteil, Auflage),\n- Brandschutz,\n- Feuchtebeständigkeit,\n- Kosten und Gestaltungsspielraum.",
+  "source": "Baukonstruktion und Ausbau PM 11 · Unterdecken · Frage 21",
+  "sketch": false
+ },
+ {
+  "id": "ba022",
+  "path": "ausbau",
+  "category": "Unterdecken",
+  "question": "Abbildung: Anschluss einer durchlaufenden Unterdecke an eine Trockenbauwand; zwei Pfeile zeigen Schallwege von einem Raum in den anderen über die Decke. Beschreiben Sie die Wege der Schallübertragung zwischen den Räumen. Was ist beim Anschluss einer Unterdecke an eine Trockenbauwand zu beachten? Beschreiben und bewerten Sie einen üblichen Anschluss, auch in Bezug auf Schallschutz und bauliche Flexibilität.",
+  "answer": "Neben der direkten Übertragung durch die Wand gibt es **Flankenwege über die Decke**:\n- **Weg 1**: Längsleitung durch die **durchlaufende Unterdeckenbekleidung** (Platte schwingt mit).\n- **Weg 2**: Übertragung durch die Unterdecke in den **Deckenhohlraum** und über ihn hinweg in den Nachbarraum.\nFolgerung: Die Schalldämmung der Wand nützt wenig, wenn die Decke über ihr durchläuft.\nÜbliche Anschlüsse:\n- **Wand bis zur Rohdecke** geführt, die Unterdecke stößt an die Wand und wird getrennt: bester Schallschutz, aber unflexibel bei späteren Grundrissänderungen.\n- **Wand an die durchlaufende Unterdecke** angeschlossen (Wand endet unter der Unterdecke): sehr flexibel, da die Wand versetzbar ist, aber schlechter Schallschutz. Verbesserbar durch ein **Absorberschott** (Mineralwolle bzw. Plattenschott) im Hohlraum oberhalb der Wand und durch Trennung der Bekleidung (Fuge über der Wand).\nBewertung: Flexibilität und Schallschutz stehen im Zielkonflikt. Bei erhöhten Anforderungen Schott und Trennung oder Wand bis zur Rohdecke.",
+  "source": "Baukonstruktion und Ausbau PM 11 · Unterdecken · Frage 22",
+  "sketch": true
+ },
+ {
+  "id": "ba023",
+  "path": "ausbau",
+  "category": "Unterdecken",
+  "question": "Welche brandschutztechnischen „Lastfälle“ für den Einsatz von Unterdecken kennen Sie? Was ist bei der Detailausbildung von Unterdecken mit Brandschutzanforderungen zu beachten?",
+  "answer": "Lastfälle (Brandrichtung):\n- **Brand von unten** (aus dem Raum): Die Unterdecke schützt die darüberliegende Rohdecke (z. B. Holzbalken- oder Stahltrapezdecke) bzw. den Hohlraum. Feuerwiderstand von unten, oft im Zusammenwirken mit der Rohdecke.\n- **Brand von oben** (aus dem Deckenhohlraum, z. B. durch Kabelbrand): Die Unterdecke schützt den darunterliegenden Raum, etwa einen Flur als Rettungsweg.\n- **Brand von unten und oben**: selbstständige Unterdecke mit eigener Feuerwiderstandsklasse, unabhängig von der Rohdecke.\nDetailausbildung:\n- Nur **geprüfte Systeme** (Nachweis wie abP bzw. Zulassung) exakt nach Vorgabe ausführen.\n- Feuerschutzplatten (GKF bzw. Typ DF), häufig zweilagig, Stöße versetzt.\n- Reduzierte Abhänger- und Profilabstände, Metalldübel, keine zusätzlichen Lasten (Installationen nicht auf die Decke legen).\n- Wandanschlüsse dicht, mit nichtbrennbaren Streifen bzw. Mineralwolle.\n- Revisionsklappen, Leuchten und Lüftungsauslässe nur klassifiziert oder eingehaust, Brandschutzklappen in Lüftungsleitungen.",
+  "source": "Baukonstruktion und Ausbau PM 11 · Unterdecken · Frage 23",
+  "sketch": false
+ },
+ {
+  "id": "ba024",
+  "path": "ausbau",
+  "category": "Böden",
+  "question": "Worauf ist hinsichtlich des Schallschutzes bei Bodenaufbau und Bodenbelägen zu achten? Welche Arten der Schallübertragung sind dabei relevant?",
+  "answer": "Relevant sind:\n- **Trittschall** (Körperschall durch Gehen, Stühlerücken), der in den Raum darunter und in Nachbarräume übertragen wird.\n- **Luftschall** zwischen übereinanderliegenden Räumen.\n- **Gehschall** im Raum selbst (Klappern auf harten Belägen).\nMaßnahmen:\n- **Schwimmender Estrich** auf Trittschalldämmung (Masse-Feder-Masse-System), dazu **Randdämmstreifen** an allen Wänden und Durchdringungen.\n- **Keine Schallbrücken**: Estrich, Fliesen und Sockelleisten dürfen die Wand nicht starr berühren, elastische Fuge am Sockel, Rohre ummanteln.\n- Weichfedernde Beläge (Teppich, Linoleum auf Kork) verbessern Trittschall und Gehschall. Harte Beläge brauchen gute Trittschalldämmung bzw. Unterlage.\n- Masse der Rohdecke verbessert den Luftschallschutz. Anforderungen nach **DIN 4109**.",
+  "source": "Baukonstruktion und Ausbau PM 11 · Böden · Frage 24",
+  "sketch": false
+ },
+ {
+  "id": "ba025",
+  "path": "ausbau",
+  "category": "Böden",
+  "question": "Welche bauphysikalischen Funktionen übernimmt der Bodenbelag (3 Nennungen)? Erläutern Sie kurz, welche Materialien Sie für welchen Zweck als geeignet erachten.",
+  "answer": "- **Wärmeschutz / Fußwärme**: Geringe Wärmeableitung an den Fuß sorgt für Behaglichkeit. Geeignet sind Teppich, Kork und Holz. Umgekehrt braucht eine Fußbodenheizung gut leitende Beläge (Fliese, Naturstein).\n- **Schallschutz**: Trittschall und Gehschall dämpfen. Geeignet sind Teppich, Kork, Linoleum bzw. elastische Beläge, Holz mit Dämmunterlage.\n- **Feuchteschutz / Beständigkeit**: Schutz der Konstruktion vor Wasser und Reinigung. Geeignet sind keramische Fliesen, Naturstein und Kunstharzbeschichtungen in Nassräumen und Küchen.\nWeitere Funktionen: Rutschhemmung, Abriebfestigkeit, elektrostatisches Verhalten (antistatische Beläge in EDV-Räumen), Brandverhalten, Raumklima bzw. Emissionen.",
+  "source": "Baukonstruktion und Ausbau PM 11 · Böden · Frage 25",
+  "sketch": false
+ },
+ {
+  "id": "ba026",
+  "path": "ausbau",
+  "category": "Böden",
+  "question": "Welchen der folgenden Bodenbeläge würden Sie vorzugsweise im Wohnraum einsetzen und warum? Linoleum, PVC-Boden, Laminat.",
+  "answer": "Empfehlung: **Linoleum**.\n- Aus natürlichen Rohstoffen (Leinöl, Holz- bzw. Korkmehl, Harze, Jutegewebe), emissionsarm, kompostierbar.\n- Fußwarm, elastisch, dämpft Geh- und Trittschall.\n- Strapazierfähig, langlebig, antistatisch, wirkt leicht bakteriostatisch und lässt sich auffrischen.\nZum Vergleich:\n- **PVC**: robust und günstig, aber Weichmacher und Ausgasung möglich, problematisch in der Entsorgung, wirkt künstlich.\n- **Laminat**: HDF-Träger mit bedruckter Dekorschicht. Hart und laut (Gehschall, „Klackern“), nicht renovierbar (kann nicht abgeschliffen werden), feuchteempfindlich an den Fugen, nur eine Holzimitation.",
+  "source": "Baukonstruktion und Ausbau PM 11 · Böden · Frage 26",
+  "sketch": false
+ },
+ {
+  "id": "ba027",
+  "path": "ausbau",
+  "category": "Böden",
+  "question": "Welcher der folgenden Beläge fühlt sich am deutlichsten „fußwarm“ an? Begründen Sie Ihre Auswahl. Naturstein, Dielen, Teppich.",
+  "answer": "Am fußwärmsten ist **Teppich**.\nBegründung: „Fußwarm“ hängt davon ab, wie schnell der Belag dem Fuß Wärme entzieht (Wärmeableitung bzw. Wärmeeindringkoeffizient). Maßgeblich sind geringe Wärmeleitfähigkeit, geringe Dichte und geringe Wärmespeicherung an der Oberfläche.\n- **Teppich**: Viel eingeschlossene Luft in den Fasern, daher sehr geringe Wärmeleitfähigkeit. Die Oberfläche erwärmt sich sofort, der Belag fühlt sich warm an.\n- **Holzdielen**: mittlere Leitfähigkeit und Dichte, angenehm warm, aber weniger als Teppich.\n- **Naturstein**: hohe Dichte und Wärmeleitfähigkeit, leitet Wärme schnell ab und fühlt sich kalt an, auch bei gleicher Raumtemperatur.",
+  "source": "Baukonstruktion und Ausbau PM 11 · Böden · Frage 27",
+  "sketch": false
+ },
+ {
+  "id": "ba028",
+  "path": "ausbau",
+  "category": "Böden",
+  "question": "Welche prinzipiellen Konstruktions- bzw. Verlegearten für Holzböden kennen Sie? Unterscheiden Sie nach konstruktivem Aufbau und atmosphärischer Raumwirkung (3 Nennungen mit Erläuterung).",
+  "answer": "- **Massivholzdielen auf Lagerhölzern** (Schwingboden): Lange, breite Dielen werden auf Lagerhölzer genagelt bzw. geschraubt, der Hohlraum ist gedämmt. Ruhige, großzügige, ursprüngliche Wirkung mit gerichteter Raumwirkung durch die Dielenrichtung. Federt, kann hohl klingen.\n- **Parkett vollflächig verklebt auf Estrich** (Stab-, Mosaik-, Tafelparkett): kleinteilige Hölzer in Mustern wie Fischgrät, Schiffsboden oder Würfel. Repräsentativ, ornamental, klassisch-urban. Fest, leiser Gehschall, mehrfach abschleifbar.\n- **Mehrschicht-Fertigparkett schwimmend verlegt** (Klick- bzw. Nut-Feder-Verbindung auf Dämmunterlage): schnell, trocken, rückbaubar. Gleichmäßige, moderne, eher neutrale Wirkung. Klingt hohler, nur begrenzt renovierbar.\nWeitere: Holzpflaster (Hirnholz, robust, werkstattartig).",
+  "source": "Baukonstruktion und Ausbau PM 11 · Böden · Frage 28",
+  "sketch": false
+ },
+ {
+  "id": "ba029",
+  "path": "ausbau",
+  "category": "Böden",
+  "question": "Welchen der folgenden Beläge würden Sie für den Einsatz auf einer Fußbodenheizung empfehlen? Begründen Sie Ihren Vorschlag. Steinzeug, Sisalteppich, Fertigparkett.",
+  "answer": "Empfehlung: **Steinzeug** (keramische Fliesen bzw. Platten).\n- Hohe Wärmeleitfähigkeit und geringe Dicke ergeben einen sehr kleinen **Wärmedurchlasswiderstand**. Die Wärme gelangt schnell in den Raum, das System reagiert zügig und kommt mit niedriger Vorlauftemperatur aus (gut für die Wärmepumpe).\n- Maß- und temperaturstabil, unempfindlich gegen Austrocknung.\nDie anderen Beläge:\n- **Sisalteppich** dämmt (hoher Wärmedurchlasswiderstand) und braucht höhere Vorlauftemperaturen.\n- **Fertigparkett** ist möglich, wenn es verklebt ist und der Belag-Wärmedurchlasswiderstand höchstens 0,15 m²K/W beträgt. Bei schwimmender Verlegung dämmt die Luftschicht. Holz schwindet bei Heizbetrieb, es entstehen Fugen. Oberflächentemperatur begrenzen.",
+  "source": "Baukonstruktion und Ausbau PM 11 · Böden · Frage 29",
+  "sketch": false
+ },
+ {
+  "id": "ba030",
+  "path": "ausbau",
+  "category": "Böden",
+  "question": "Welchen Estrich würden Sie im Sanierungsfall eines denkmalgeschützten Altstadthauses aus dem 16. Jahrhundert einsetzen? Erläutern Sie Ihre Entscheidung unter Berücksichtigung der wesentlichen bauphysikalischen und konstruktiven Einflussfaktoren.",
+  "answer": "Empfehlung: in den Obergeschossen auf den Holzbalkendecken ein **Trockenestrich** (Gipsfaser- bzw. Holzfaser-Estrichelemente auf Ausgleichsschüttung). Im Erdgeschoss auf Erdreich gegebenenfalls ein **Kalk- oder Lehmestrich**.\nBegründung:\n- **Lastabtrag**: Historische Holzbalkendecken sind wenig tragfähig. Trockenestrich ist leicht (etwa 20–30 kg/m² statt rund 100 kg/m² bei 45 mm Zementestrich).\n- **Feuchte**: Kein Wassereintrag in Balken und Lehmwickel, keine Trocknungszeit, keine Schimmel- bzw. Pilzgefahr.\n- **Aufbauhöhe**: geringe Höhe, wichtig wegen Türen, Schwellen und Treppen. Unebenheiten gleicht die Schüttung aus.\n- **Diffusion**: Kalk- und Lehmestriche sind diffusionsoffen und kapillaraktiv, passen zu historischem Mauerwerk und lassen Feuchte im erdberührten Bereich abwandern. Zementestrich mit Abdichtung würde die Feuchte in die Wände verlagern.\n- **Reversibilität** (Denkmalpflege): Trockenelemente lassen sich zerstörungsfrei rückbauen.\n- **Bewegungen**: Holz arbeitet, Trockenestrich toleriert kleinere Verformungen besser als starre Estriche.",
+  "source": "Baukonstruktion und Ausbau PM 11 · Böden · Frage 30",
+  "sketch": false
+ },
+ {
+  "id": "ba031",
+  "path": "ausbau",
+  "category": "Böden",
+  "question": "Abbildung: Schnitt durch einen Bodenaufbau – unten eine schraffierte Massivdecke, darüber mehrere unbeschriftete Schichten. Erläutern Sie den Bodenaufbau einschließlich tragender Betondecke mit schwimmendem Heizestrich und geeignetem Bodenbelag für den Wohnbereich eines Einfamilienhauses mit allen notwendigen Schichten und deren Dimensionen.",
+  "answer": "Aufbau von oben nach unten (Beispiel):\n- **Bodenbelag**: Parkett verklebt, etwa 10–15 mm, oder Fliesen mit Kleber, etwa 10–15 mm.\n- **Heizestrich**: Zementestrich (z. B. CT-C25-F4), Rohrüberdeckung mindestens 45 mm, gesamt etwa 65–70 mm (Bauart A: Rohre im Estrich).\n- **Heizrohre** (z. B. 16–17 mm) auf einer **Noppen- bzw. Systemplatte**, die Trittschalldämmung und Rohrhalterung kombiniert.\n- **Trennlage** (PE-Folie) bzw. die Kaschierung der Systemplatte, damit der Estrich nicht in die Dämmung läuft.\n- **Trittschalldämmung** (EPS-T bzw. Mineralwolle), etwa 20–30 mm.\n- Gegebenenfalls **Wärmedämmung** bzw. **Ausgleichsschicht** (gebundene Schüttung) für Leitungen, etwa 30–60 mm. Über unbeheizten Räumen bzw. Erdreich deutlich mehr Wärmedämmung.\n- **Stahlbetondecke**, etwa 18–20 cm.\n- **Randdämmstreifen** (etwa 8–10 mm) an allen Wänden, Bewegungsfugen im Estrich an Türen bzw. bei großen Feldern.\nGesamtaufbau über Rohdecke etwa 12–16 cm.",
+  "source": "Baukonstruktion und Ausbau PM 11 · Böden · Frage 31",
+  "sketch": true
+ },
+ {
+  "id": "ba032",
+  "path": "ausbau",
+  "category": "Böden",
+  "question": "Welche Vorteile sprechen für den Einsatz von Systemböden? Erläutern Sie die bauphysikalische Problematik beim Einsatz versetzbarer Trennwände.",
+  "answer": "Systemböden (Doppelboden auf Stützen, Hohlboden):\n- **Installationsfreiheit**: Elektro-, Daten- und gegebenenfalls Lüftungsleitungen im Hohlraum, Bodentanks an beliebiger Stelle.\n- **Flexibilität**: Arbeitsplätze und Leitungen lassen sich ohne Stemmarbeiten umbauen, Doppelboden-Platten sind überall abnehmbar.\n- Schnelle, trockene Montage, Höhenausgleich, gut nachrüstbar.\nProblematik versetzbarer Trennwände:\n- Stehen sie auf dem Systemboden, laufen **Hohlraum und Bodenplatten unter der Wand durch**. Schall gelangt über diese **Flankenwege** (Längsleitung) in den Nachbarraum, die Wand-Schalldämmung wird stark gemindert.\n- Gegenmaßnahmen: **Schallschotts** im Hohlraum unter der Wandachse, Fugen im Belag bzw. in den Platten unter der Wand.\n- Die Lasten der Wand müssen in die Bodenplatten bzw. Stützen eingeleitet werden.\n- Auch Brandschutz (Ausbreitung im Hohlraum) und Luftdichtheit beachten.",
+  "source": "Baukonstruktion und Ausbau PM 11 · Böden · Frage 32",
+  "sketch": false
+ },
+ {
+  "id": "ba033",
+  "path": "ausbau",
+  "category": "Nichttragende Wände",
+  "question": "Welche architektonischen Prinzipien für den Innenausbau kennen Sie? Nennen Sie jeweils ein Beispiel für den Aufbau von Innenwänden bzw. inneren Wandoberflächen von Außenwänden.",
+  "answer": "- **Massiv / monolithisch**: Die Wand ist aus einem Material gemauert oder betoniert, die Oberfläche entsteht direkt durch Putz, Anstrich oder als Sichtfläche.\nInnenwand: Kalksandstein 11,5 cm, beidseitig Gipsputz. Außenwand innen: Kalk- oder Gipsputz direkt auf Mauerwerk.\n- **Geschichtet / Leichtbau (Trockenbau)**: Ein Tragskelett (Ständer) wird beplankt, der Hohlraum gedämmt. Jede Schicht hat eine Funktion.\nInnenwand: Metallständerwand CW 75, beidseitig zweilagig Gipsplatte, Mineralwolle. Außenwand innen: Vorsatzschale bzw. Installationsebene aus Gipsplatte auf Unterkonstruktion.\n- **Bekleidung / Verkleidung**: Eine eigene Oberfläche wird vor die Rohbauwand gesetzt (Holzpaneele, Akustikelemente, Fliesen), oft mit Unterkonstruktion und Hohlraum für Installationen.\n- **Einbauten bzw. Raum im Raum**: Möbel, Schrankwände oder Boxen bilden selbst Raum.",
+  "source": "Baukonstruktion und Ausbau PM 11 · Nichttragende Wände · Frage 33",
+  "sketch": false
+ },
+ {
+  "id": "ba034",
+  "path": "ausbau",
+  "category": "Nichttragende Wände",
+  "question": "Definieren Sie den Begriff „nichttragende Wand“. Welche konstruktiven Anforderungen hat eine solche Wand zu erfüllen?",
+  "answer": "Eine nichttragende (innere Trenn-)Wand trägt **nur ihr Eigengewicht** und wird nicht zur Abtragung von Decken- oder Dachlasten oder zur **Aussteifung** des Gebäudes herangezogen (DIN 4103-1). Sie kann ohne Gefahr für die Standsicherheit entfernt werden.\nAnforderungen:\n- **Standsicherheit** unter Eigenlast und gegen **horizontale Stoß- und Streifenlasten** (Einbaubereich 1: geringe Menschenansammlung, 0,5 kN/m; Einbaubereich 2: große Menschenansammlung, 1,0 kN/m; jeweils in 90 cm Höhe).\n- Aufnahme von **Konsollasten** (Regale, Hängeschränke, etwa 0,4 kN/m) über geeignete Befestigung.\n- **Verformungen** der angrenzenden Decken aufnehmen: Die Wand darf keine Last erhalten, daher **gleitender Deckenanschluss**.\n- Je nach Lage Schallschutz, Brandschutz, Feuchteschutz (Nassräume) und Installationsführung.",
+  "source": "Baukonstruktion und Ausbau PM 11 · Nichttragende Wände · Frage 34",
+  "sketch": false
+ },
+ {
+  "id": "ba035",
+  "path": "ausbau",
+  "category": "Nichttragende Wände",
+  "question": "Nennen Sie je ein Beispiel für einen einschaligen und einen zweischaligen Wandaufbau einer Trennwand im Innenbereich. Nennen Sie je einen typischen Anwendungsbereich.",
+  "answer": "- **Einschalig**: massive Wand aus einem biegesteifen Bauteil, z. B. Kalksandstein 11,5 bzw. 17,5 cm, beidseitig verputzt. Die Schalldämmung ergibt sich aus der flächenbezogenen Masse.\nAnwendung: Innenwand in der Wohnung, Wand zwischen Treppenhaus und Wohnung (mit entsprechender Masse).\n- **Zweischalig**: zwei getrennte Schalen mit gedämmtem Hohlraum, z. B. Metallständerwand (CW 75 mit beidseitig zweilagiger Gipsplatte, Mineralwolle) oder für hohe Anforderungen eine **Doppelständerwand** mit getrennten Ständerreihen.\nAnwendung: Büro- und Hoteltrennwand. Doppelständerwände als Wohnungstrennwand im Trockenbau, Kinosäle, Studios.\nPrinzip: Masse-Feder-Masse. Zwei biegeweiche Schalen mit federndem Hohlraum dämmen bei geringem Gewicht sehr gut.",
+  "source": "Baukonstruktion und Ausbau PM 11 · Nichttragende Wände · Frage 35",
+  "sketch": false
+ },
+ {
+  "id": "ba036",
+  "path": "ausbau",
+  "category": "Nichttragende Wände",
+  "question": "Abbildung: Isometrie einer Metallständerwand (Teile nummeriert): Bodenanschlussprofil, senkrechte Ständerprofile, Beplankung aus Platten, Fugenverspachtelung, Sockelleiste, Anschlussdichtung. Erläutern Sie den Aufbau einer Metallständerwand. Welche Funktionen haben die einzelnen Bauteile zu erfüllen?",
+  "answer": "- **UW-Profile** (U-Wandprofil) an Boden und Decke, mit **Anschlussdichtung** (Dichtungsband bzw. Trennwandkitt) unterlegt und etwa alle 1 m gedübelt. Sie bilden Führung und Anschluss, die Dichtung entkoppelt und dichtet gegen Schall und Luft.\n- **CW-Ständerprofile** (C-Wandprofil) senkrecht in die UW-Profile gestellt, Achsabstand meist 62,5 cm (bzw. 41,7 cm bei Fliesen oder hohen Lasten). Sie sind das Traggerüst und nehmen die Beplankung auf. An der Decke werden sie nicht verschraubt, damit ein gleitender Anschluss möglich ist.\n- **Dämmung** (Mineralwolle) im Hohlraum: Schallabsorption (Hohlraumbedämpfung), Brandschutz.\n- **Beplankung**: Gipsplatten 12,5 mm, ein- oder zweilagig, mit Schnellbauschrauben an den CW-Profilen, Fugen versetzt. Sie schaffen die Fläche, Aussteifung, Masse für den Schallschutz und Brandschutz.\n- **Fugenverspachtelung** mit Bewehrungsstreifen: fugenlose, rissfreie Oberfläche (Q1 bis Q4).\n- **Sockelleiste**: Schutz der unteren Kante, Abdeckung des Bodenanschlusses.\n- In Türöffnungen UA-Aussteifungsprofile.",
+  "source": "Baukonstruktion und Ausbau PM 11 · Nichttragende Wände · Frage 36",
+  "sketch": true
+ },
+ {
+  "id": "ba037",
+  "path": "ausbau",
+  "category": "Nichttragende Wände",
+  "question": "Was bedeuten die Begriffe CW- und UW-Profil? Kennen Sie weitere im Trockenbau verwendete Profile? Wo werden diese eingesetzt?",
+  "answer": "- **CW-Profil**: C-förmiges **Wandprofil**, das senkrechte Ständerprofil (Breiten 50, 75, 100, 125, 150 mm).\n- **UW-Profil**: U-förmiges **Wandprofil**, das Anschluss- bzw. Rahmenprofil an Boden, Decke und angrenzenden Wänden, in das die CW-Profile eingestellt werden.\nWeitere Profile:\n- **UA-Profil**: dickwandiges (2 mm) Aussteifungsprofil für Türöffnungen und schwere Lasten, mit Winkeln an Boden und Decke befestigt.\n- **CD-Profil**: Deckenprofil (60/27) als Grund- und Tragprofil von Unterdecken und Vorsatzschalen.\n- **UD-Profil**: Deckenrand- bzw. Anschlussprofil für CD-Profile.\n- **Hutprofil** bzw. Federschiene: Direktbefestigung bzw. schalltechnisch entkoppelte Unterkonstruktion.\n- **Kanten- bzw. Eckschutzprofile**, Abschlussprofile (L- oder U-Form), Dehnfugenprofile.",
+  "source": "Baukonstruktion und Ausbau PM 11 · Nichttragende Wände · Frage 37",
+  "sketch": false
+ },
+ {
+  "id": "ba038",
+  "path": "ausbau",
+  "category": "Nichttragende Wände",
+  "question": "Nennen Sie einige Eigenschaften gipsgebundener Platten im Trockenbau. Welche Typen lassen sich unterscheiden?",
+  "answer": "Eigenschaften:\n- **Nichtbrennbar** (meist A2-s1,d0). Im Brandfall gibt der Gipskern Kristallwasser ab und kühlt.\n- **Feuchteregulierend**, nehmen kurzzeitig Feuchte auf und geben sie wieder ab. Nicht für dauerhafte Nässe geeignet.\n- Leicht, einfach zu schneiden und zu montieren, glatte, gut beschichtbare Oberfläche, trockene Bauweise.\n- Gute Masse für biegeweiche Schalen im Schallschutz.\nTypen (nach DIN EN 520, in Klammern alte Bezeichnung nach DIN 18180):\n- **Typ A (GKB)**: Standard-Bauplatte.\n- **Typ H (GKBI)**: imprägniert, reduzierte Wasseraufnahme, für häusliche Bäder.\n- **Typ F bzw. DF (GKF)**: Feuerschutzplatte mit glasfaserverstärktem Kern.\n- **Typ DFH2 (GKFI)**: Feuerschutz und imprägniert.\n- **Typ I bzw. R**: erhöhte Oberflächenhärte bzw. Festigkeit. Lochplatten für die Akustik.\n- Außerdem **Gipsfaserplatten** (homogen, sehr fest, auch als Trockenestrich).",
+  "source": "Baukonstruktion und Ausbau PM 11 · Nichttragende Wände · Frage 38",
+  "sketch": false
+ },
+ {
+  "id": "ba039",
+  "path": "ausbau",
+  "category": "Nichttragende Wände",
+  "question": "Bewerten Sie die bauphysikalischen Eigenschaften einer Trockenbauwand im Vergleich zu denen einer massiven Trennwand. Nennen Sie je einen typischen Einsatzbereich.",
+  "answer": "**Trockenbauwand**:\n- **Schall**: Durch das Masse-Feder-Masse-Prinzip trotz geringer Masse sehr gute Luftschalldämmung (R_w etwa 45–65 dB). Empfindlich gegen Undichtheiten und Flankenwege.\n- **Wärme**: Kaum Speichermasse, Räume reagieren schneller auf Temperaturschwankungen und Überhitzung.\n- **Feuchte**: Gipsplatten vertragen keine Dauernässe, im Bad imprägnierte Platten und Abdichtung.\n- **Brand**: Mit geeigneten Platten hohe Feuerwiderstände möglich (F30 bis F90).\n- Leicht (wenig Deckenlast), schnell, trocken, Installationen im Hohlraum, rückbaubar. Weniger robust bei Stoß und schweren Konsollasten.\n**Massive Wand**:\n- Schalldämmung über die Masse (Massegesetz), robust, hohe Wärmespeicherfähigkeit, unempfindlich gegen Feuchte und Stöße.\n- Schwer, Nassbau mit Trocknungszeit, Schlitze für Installationen nötig, unflexibel.\nEinsatz: Trockenbau für Büro- und Verwaltungsbau mit flexiblen Grundrissen, massive Wand für Wohnungstrennwände und Treppenhäuser im Wohnungsbau.",
+  "source": "Baukonstruktion und Ausbau PM 11 · Nichttragende Wände · Frage 39",
+  "sketch": false
+ },
+ {
+  "id": "ba040",
+  "path": "ausbau",
+  "category": "Nichttragende Wände",
+  "question": "Welche Faktoren haben Einfluss auf das Schalldämmmaß einer Trockenbauwand?",
+  "answer": "- **Masse der Beplankung**: Mehr bzw. schwerere Lagen (zweilagig, Gipsfaser, Schallschutzplatten) verbessern die Dämmung.\n- **Biegeweichheit** der Schalen: Dünne, biegeweiche Platten verschieben die Koinzidenzgrenzfrequenz nach oben. Mehrere dünne Lagen sind besser als eine dicke.\n- **Schalenabstand** (Profilbreite): Ein größerer Hohlraum senkt die Resonanzfrequenz des Masse-Feder-Masse-Systems.\n- **Hohlraumdämmung** (Mineralwolle) dämpft Hohlraumresonanzen.\n- **Kopplung der Schalen**: Einfachständer koppeln beide Seiten. Doppelständerwände mit getrennten Ständerreihen oder Federschienen entkoppeln. Metallständer (C-Profil) sind weicher als Holzständer.\n- **Achsabstand der Ständer** und Schraubabstände.\n- **Dichtheit** und Anschlüsse: Fugen, Steckdosen gegenüberliegend, Anschlussdichtungen.\n- **Flankenübertragung** über Boden, Decke, Fassade und angrenzende Wände.",
+  "source": "Baukonstruktion und Ausbau PM 11 · Nichttragende Wände · Frage 40",
+  "sketch": false
+ },
+ {
+  "id": "ba041",
+  "path": "ausbau",
+  "category": "Nichttragende Wände",
+  "question": "Abbildung: Schnitt durch den Fußpunkt einer Metallständerwand, deren UW-Profil auf einem Estrich steht und durch diesen in die Rohdecke gedübelt ist; zwischen Estrich und Rohdecke ist keine Dämmschicht erkennbar. Interpretieren Sie den Anschluss, auch hinsichtlich des Schallschutzes. Handelt es sich um einen auf einer Geschossdecke üblichen Bodenaufbau? Was ist dort zu beachten und welche Konsequenzen ergeben sich für den Anschluss Boden/Wand?",
+  "answer": "Die Wand steht mit gedichtetem UW-Profil auf einem **Estrich ohne Dämmschicht**, also einem **Verbundestrich** direkt auf der Rohdecke. Das ist schalltechnisch unproblematisch, weil kein schwimmender Estrich unter der Wand durchläuft. So ein Aufbau findet sich aber eher auf Bodenplatten, in Kellern oder Nebenräumen.\nAuf einer **Geschossdecke** ist dagegen ein **schwimmender Estrich** auf Trittschalldämmung üblich. Dort gilt:\n- Steht die Wand auf einem durchlaufenden schwimmenden Estrich, überträgt der Estrich als **Flankenweg** Schall in den Nachbarraum (Längsleitung), die Wand verliert deutlich an Schalldämmung.\n- Durchdübeln durch den schwimmenden Estrich schafft zudem **Schallbrücken** zur Rohdecke.\nKonsequenz:\n- Die Wand bei Schallschutzanforderungen **auf die Rohdecke stellen** und den Estrich beidseitig mit Randdämmstreifen anarbeiten,\n- oder den Estrich unter der Wand mit einer **Trennfuge** unterbrechen.\n- Auf durchlaufendem Estrich nur bei geringen Anforderungen und wenn spätere Flexibilität gewünscht ist.",
+  "source": "Baukonstruktion und Ausbau PM 11 · Nichttragende Wände · Frage 41",
+  "sketch": true
+ },
+ {
+  "id": "ba042",
+  "path": "ausbau",
+  "category": "Nichttragende Wände",
+  "question": "Abbildung: Horizontalschnitt durch Trockenbauanschlüsse – links eine Ständerwand, die mit gedübeltem Anschlussprofil an eine Massivwand anschließt; rechts der T-Anschluss an eine zweite Ständerwand, deren Beplankung im Anschlussbereich unterbrochen ist und an der ein eigenes Ständerprofil sitzt. Interpretieren Sie den Anschluss. Bei welchen baulichen Rahmenbedingungen findet er Anwendung und warum?",
+  "answer": "Links: **Wandanschluss an Massivwand** über ein gedübeltes CW- bzw. UW-Profil mit Anschlussdichtung, Beplankung stumpf mit Trennstreifen bzw. Fuge angearbeitet. Standardanschluss: gedichtet, ohne starre Verbindung der Platten mit dem Putz.\nRechts: **T-Anschluss an eine durchlaufende Trockenbauwand**, bei dem die **Beplankung der durchlaufenden Wand im Anschlussbereich unterbrochen** ist und die anschließende Wand mit einem eigenen Profil angeschlossen wird.\nAnwendung und Grund:\n- Bei **erhöhten Schallschutzanforderungen** zwischen den durch die Querwand getrennten Räumen: Eine durchlaufende Beplankung würde Schall als Flankenweg von Raum zu Raum leiten. Die Unterbrechung trennt diesen Weg.\n- Bei **Brandschutzanforderungen**, wenn die anschließende Wand eine Trennwand mit Feuerwiderstand ist und ununterbrochen bis zur Rohbauwand geführt werden muss.\n- Gleitende bzw. getrennte Anschlüsse auch dort, wo **Bewegungen** (Deckendurchbiegung, Bauteilbewegungen) aufgenommen werden müssen.\nHinweis: Mit der genauen Skriptabbildung abgleichen.",
+  "source": "Baukonstruktion und Ausbau PM 11 · Nichttragende Wände · Frage 42",
+  "sketch": true
+ },
+ {
+  "id": "ba043",
+  "path": "ausbau",
+  "category": "Versetzbare Wände",
+  "question": "Nennen Sie jeweils drei Vor- bzw. Nachteile versetzbarer Trennwände und erläutern Sie diese.",
+  "answer": "Vorteile:\n- **Flexibilität**: Grundrisse lassen sich ohne Abriss und Bauschutt an neue Nutzungen anpassen (Büro, Verwaltung).\n- **Wiederverwendbarkeit / Nachhaltigkeit**: Die Elemente werden demontiert und an anderer Stelle wieder eingesetzt, sie sind als Inventar abschreibbar.\n- **Schnelle, saubere Montage** mit fertigen Oberflächen, integrierbar sind Türen, Verglasungen, Schränke und Installationen.\nNachteile:\n- **Hohe Anschaffungskosten** gegenüber Trockenbau.\n- **Begrenzter Schallschutz**: Fugen, Dichtungen und Flankenwege über durchlaufende Decken und Böden (Unterdecke, Systemboden) mindern die Dämmung, Schotts sind nötig.\n- **Systemgebundenheit**: Raster, Elementmaße und Anschlüsse sind festgelegt, Ersatzteile kommen nur vom Hersteller. Brandschutz eingeschränkt, Oberflächen weniger individuell.",
+  "source": "Baukonstruktion und Ausbau PM 11 · Versetzbare Wände · Frage 43",
+  "sketch": false
+ },
+ {
+  "id": "ba044",
+  "path": "ausbau",
+  "category": "Versetzbare Wände",
+  "question": "Abbildung: Isometrie und Horizontalschnitte eines Systemwand-Elements (etwa 100 mm dick): senkrechte gelochte Stahlprofile mit Einhängeschlitzen, unten ein Höhenausgleich, eingehängte Wandschalen mit Dämmung, Fugen mit Dichtprofilen. Erläutern Sie den Begriff „umsetzbare Wände“ und erklären Sie anhand der Skizze den konstruktiven Aufbau.",
+  "answer": "**Umsetzbare Wände** sind Trennwände aus vorgefertigten Elementen, die **ohne Zerstörung demontiert** und an anderer Stelle **wieder aufgebaut** werden können. Das geschieht mit Werkzeug durch eine Fachfirma, also nicht im täglichen Betrieb wie bei beweglichen Wänden.\nAufbau (Beispiel Systemwand, etwa 100 mm):\n- **Tragprofile**: senkrechte Stahl-Ständerprofile mit Lochung bzw. Einhängeschlitzen.\n- **Höhenausgleich** am Boden (Stellfüße bzw. Gewindespindeln) und **Deckenanschluss** mit federndem bzw. teleskopierbarem Profil und Dichtung. Die Wand wird zwischen Boden und Decke verspannt.\n- **Wandschalen** (Spanplatte, Gipsplatte, Stahlblech oder Glas) werden mit Klammern in die Profile **eingehängt** und sind einzeln abnehmbar, z. B. für Installationen.\n- **Dämmung** (Mineralwolle) im Hohlraum für den Schallschutz.\n- **Fugen** zwischen den Elementen mit Dichtprofilen. Rastermaß typischerweise 1250 mm, Wandanschlüsse mit Ausgleichsprofilen.",
+  "source": "Baukonstruktion und Ausbau PM 11 · Versetzbare Wände · Frage 44",
+  "sketch": false
+ },
+ {
+  "id": "ba045",
+  "path": "ausbau",
+  "category": "Versetzbare Wände",
+  "question": "Welche grundsätzlich unterschiedlichen Bauarten beweglicher Wände kennen Sie? Wie schätzen Sie deren Handhabung und bauphysikalische Qualitäten ein?",
+  "answer": "- **Schiebewände** (Einzelelemente, an einer Deckenlaufschiene hängend, in eine Parkposition verschiebbar): manuell oder elektrisch einfach zu bedienen. Mit **ausfahrbaren Dichtleisten** oben und unten erreichen sie gute Schalldämmung (R_w bis etwa 55 dB). Schwer, die Deckenlast muss aufgenommen werden.\n- **Faltwände** (gelenkig verbundene Elemente, die sich zusammenfalten): schnell zu öffnen, viele Gelenkfugen, deshalb mittlerer Schallschutz.\n- **Harmonika- bzw. Falttüren** (leichte Lamellen, Kunstleder bzw. Textil): sehr einfach, aber kaum Schall- und Wärmeschutz, nur Sichtschutz.\n- **Vertikal versenkbare bzw. hochfahrbare Wände** (in Boden bzw. Decke): komfortabel, aufwendig und teuer.\n- **Mobile Stellwände**: nur Sicht- und Akustikgliederung.\nGrundsatz: Je weniger Fugen und je besser die Dichtung (Andruck), desto besser der Schallschutz. Flankenwege über Decke und Boden bleiben entscheidend.",
+  "source": "Baukonstruktion und Ausbau PM 11 · Versetzbare Wände · Frage 45",
+  "sketch": false
+ },
+ {
+  "id": "ba046",
+  "path": "ausbau",
+  "category": "Versetzbare Wände",
+  "question": "Abbildung: Horizontalschnitt durch eine bewegliche Elementwand (Schiebewandsystem): a) Elementstoß mit ineinandergreifenden Koppelprofilen, b) weiteres Element mit Stahlrahmen, Beplankung und Dämmung, c) Anschluss an die Massivwand mit Anschlussprofil. Erläutern Sie den konstruktiven Aufbau des Schiebewandsystems mit Koppelungen und Wandanschluss.",
+  "answer": "- **Element**: Stahl- bzw. Aluminiumrahmen, beidseitig beplankt (Holzwerkstoff, Gips, Stoff), Hohlraum mit Mineralwolle bzw. Schwerfolie gedämmt. Die Elemente hängen an Laufwerken in einer **Deckenlaufschiene**, eine Bodenschiene ist meist nicht nötig.\n- **Koppelungen (a, b)**: Die vertikalen Stoßprofile benachbarter Elemente greifen formschlüssig ineinander (Nut und Feder bzw. Keilprofile) und haben Dichtungen. So entsteht eine zusammenhängende Wand mit dichten Fugen, die Elemente richten sich gegenseitig aus.\n- **Ausfahrbare Dichtleisten** oben und unten werden nach dem Positionieren per Kurbel bzw. Mechanik gegen Decke und Boden gepresst. Das fixiert das Element und dichtet ab.\n- **Wandanschluss (c)**: festes Anschlussprofil an der Massivwand, in das das Endelement mit einem Teleskop- bzw. Ausgleichsprofil einfährt und Toleranzen ausgleicht. Dichtung gegen Schall.\n- In geöffnetem Zustand werden die Elemente in einer **Parknische** gestapelt.",
+  "source": "Baukonstruktion und Ausbau PM 11 · Versetzbare Wände · Frage 46",
+  "sketch": false
+ },
+ {
+  "id": "ba047",
+  "path": "ausbau",
+  "category": "Wandbeläge",
+  "question": "Welche bauphysikalischen Anforderungen stellen Sie an eine Wandbeschichtung im historischen Altbau? Welche Materialien halten Sie für geeignet und warum?",
+  "answer": "Anforderungen:\n- **Diffusionsoffen** und **kapillaraktiv**: Feuchte aus dem Mauerwerk bzw. Raum muss wandern und abtrocknen können. Dichte Schichten führen zu Feuchtestau, Abplatzungen und Schimmel.\n- **Sorptionsfähig**: Raumluftfeuchte puffern.\n- **Verträglich** mit dem historischen Untergrund (Kalk, Lehm), nicht härter als dieser.\n- Möglichst **alkalisch** (schimmelhemmend), **reversibel**, schadstofffrei.\nGeeignete Materialien:\n- **Kalkputz und Kalkfarbe**: diffusionsoffen, alkalisch, historisch passend.\n- **Lehmputz und Lehmfarbe**: sehr gute Feuchtepufferung, auf Lehmuntergründen ideal.\n- **Silikatfarbe** (Kaliwasserglas): verkieselt mit mineralischem Untergrund, sehr diffusionsoffen.\nUngeeignet: Dispersionsfarben, Kunstharzputze, Zementputze auf weichem Altputz.",
+  "source": "Baukonstruktion und Ausbau PM 11 · Wandbeläge · Frage 47",
+  "sketch": false
+ },
+ {
+  "id": "ba048",
+  "path": "ausbau",
+  "category": "Wandbeläge",
+  "question": "Erläutern Sie den Wandaufbau einer Außenwand mit raumseitiger Wandbekleidung aus Holzwerkstoffen.",
+  "answer": "Aufbau von außen nach innen (Beispiel Bestandswand mit Innenbekleidung):\n- **Außenwand** (Mauerwerk bzw. Beton, gegebenenfalls außen gedämmt).\n- **Unterkonstruktion**: Lattung bzw. Ständer, auf die Wand gedübelt, Höhenausgleich.\n- Bei Innendämmung: **Dämmung** zwischen der Unterkonstruktion und raumseitig eine **Dampfbremse** (bevorzugt feuchtevariabel), luftdicht an alle Anschlüsse angeschlossen.\n- **Installationsebene** (Lattung mit Hohlraum für Leitungen), damit die Dampfbremse nicht durchdrungen wird.\n- **Holzwerkstoff-Bekleidung**: Mehrschicht- bzw. Furnierplatten oder Paneele, sichtbar oder verdeckt befestigt. **Fugen** für das Quellen und Schwinden einplanen, Abstand zu Boden und Decke.\nZu beachten:\n- Holzwerkstoffe arbeiten bei Feuchtewechsel, daher Akklimatisierung.\n- Brandverhalten (normal entflammbar, in Rettungswegen nicht zulässig).\n- Gegebenenfalls Hinterlüftung bzw. Akustikwirkung durch Lochung.\n- Keine Tauwassergefahr hinter der Bekleidung (feuchtetechnischer Nachweis).",
+  "source": "Baukonstruktion und Ausbau PM 11 · Wandbeläge · Frage 48",
+  "sketch": true
+ },
+ {
+  "id": "ba049",
+  "path": "ausbau",
+  "category": "Wandbeläge",
+  "question": "Welche Materialien eignen sich für eine akustisch wirksame Wandbekleidung zur Reduzierung des Nachhalls? Begründen Sie Ihre Aussage.",
+  "answer": "Geeignet sind **schallabsorbierende** Materialien:\n- **Poröse Absorber**: Mineralwolle bzw. Melaminharzschaum hinter gelochten oder geschlitzten Platten (Gips, Holz, Metall), Textilbespannungen, Akustikputz, Holzwolle-Leichtbauplatten, Filz.\nWirkung: Schall dringt in die offenporige Struktur, die Luftteilchen reiben an den Fasern, die Schallenergie wird in Wärme umgewandelt. Besonders wirksam bei **mittleren und hohen Frequenzen**, mehr Dicke bzw. Wandabstand verbessert tiefere Frequenzen.\n- **Resonanzabsorber**: Plattenschwinger (schwingende Platte vor Luftpolster) bzw. Lochplatten-Resonatoren. Wirksam bei **tiefen Frequenzen**.\nBegründung: Glatte, harte Oberflächen (Beton, Glas, Putz) reflektieren fast den ganzen Schall und verlängern den Nachhall. Absorber verkürzen die Nachhallzeit (Sabine-Formel: T ≈ 0,163 · V/A).",
+  "source": "Baukonstruktion und Ausbau PM 11 · Wandbeläge · Frage 49",
+  "sketch": false
+ },
+ {
+  "id": "ba050",
+  "path": "ausbau",
+  "category": "Wandbeläge",
+  "question": "Worauf ist bei der Ausführung von Sichtbetonwänden hinsichtlich Oberflächenqualität und Integration haustechnischer Installationen besonders zu achten?",
+  "answer": "Oberflächenqualität:\n- **Sichtbetonklasse** festlegen (SB1 bis SB4 nach DBV-Merkblatt) und eine **Musterfläche** vereinbaren.\n- **Schalungsplanung**: Schalhaut (glatt, brettrau, saugend), Elementstöße, **Fugenbild** und Lage der **Ankerlöcher** (Konen) als gestalterisches Raster.\n- Gleichmäßige **Betonrezeptur** (Zement, Gesteinskörnung, gleiches Werk), sorgfältiges Verdichten, Trennmittel, Nachbehandlung. Kantenschutz, Abstandhalter, Betondeckung.\n- Schutz der fertigen Flächen während der Bauzeit.\nInstallationen:\n- Nachträgliche Schlitze und Bohrungen sind kaum möglich bzw. sichtbar. Deshalb müssen **Leerrohre, Dosen, Einbauteile und Aussparungen** vor dem Betonieren exakt geplant und eingelegt werden (Elektro-, Sanitär- und Lüftungsplanung frühzeitig abschließen).\n- Lage im Fugen- bzw. Ankerraster abstimmen, Einbauteile gegen Verschieben sichern.",
+  "source": "Baukonstruktion und Ausbau PM 11 · Wandbeläge · Frage 50",
+  "sketch": false
+ },
+ {
+  "id": "ba051",
+  "path": "ausbau",
+  "category": "Wandbeläge",
+  "question": "Welche mechanischen Möglichkeiten kennen Sie, um Betonoberflächen zu veredeln? Beschreiben Sie kurz die Ausführung und die Oberflächenerscheinung.",
+  "answer": "- **Stocken**: Bearbeitung mit dem Stockhammer (Pyramidenzähne). Raue, gleichmäßig körnige Oberfläche, die Zementhaut wird entfernt und das Korn angeschlagen.\n- **Spitzen**: mit dem Spitzeisen bzw. Meißel. Grobe, unregelmäßige Oberfläche mit tiefen Vertiefungen.\n- **Scharrieren**: mit dem Scharriereisen. Parallele Rillen bzw. Riefen, handwerklich-gerichtete Struktur.\n- **Sandstrahlen**: Strahlgut wird mit Druckluft aufgebracht. Matte, je nach Intensität fein bis grob aufgeraute Fläche, die Gesteinskörnung tritt hervor.\n- **Schleifen und Polieren**: mit Schleifscheiben. Glatte bis glänzende Fläche, die Gesteinskörnung wird angeschnitten und sichtbar (terrazzoartig).\n- Weitere: Flammstrahlen (eher bei Naturstein bzw. Betonwerkstein), Bossieren bzw. Spalten.\n(Nicht mechanisch, aber verwandt: Auswaschen bzw. Waschbeton, Säuern.)",
+  "source": "Baukonstruktion und Ausbau PM 11 · Wandbeläge · Frage 51",
+  "sketch": false
+ },
+ {
+  "id": "ba052",
+  "path": "ausbau",
+  "category": "Wandbeläge",
+  "question": "Worauf ist beim Einsatz von Sichtmauerwerk, gerade im Bereich von Wandöffnungen, besonders zu achten? Welche Bauteilanschlüsse erfordern bei der Planung des Fugenbildes besondere Beachtung?",
+  "answer": "Öffnungen:\n- **Maßordnung**: Öffnungsbreiten, Pfeiler und Wandlängen im Steinraster bzw. Kopfmaß (Achtelmeter-Raster) planen, damit keine kleinen Passstücke bzw. Schnittsteine entstehen. Öffnungsmaß = n × Kopfmaß + Fuge.\n- **Stürze**: Abfangung sichtbar gestalten (Rollschicht, scheitrechter Bogen, Bogen, Fertigteilsturz) oder verdeckt (Stahlwinkel bzw. Konsolanker).\n- **Leibung und Brüstung**: Rollschicht bzw. Sohlbank mit Gefälle und Tropfkante, Anschlag für Fenster, Wasserabführung.\n- Gleiche Schichthöhen auf beiden Seiten der Öffnung, ein durchlaufender Verband.\nKritische Anschlüsse für das Fugenbild:\n- **Ecken** (Verband, Eckausbildung), **Fenster- und Türanschlüsse**, **Deckenauflager bzw. Ringanker** und Konsolanker.\n- **Dehnfugen** (bei Verblendschalen etwa alle 8–12 m und an Ecken), Sockel, Attika bzw. Traufe.\n- Anschlüsse an andere Materialien.",
+  "source": "Baukonstruktion und Ausbau PM 11 · Wandbeläge · Frage 52",
+  "sketch": false
+ },
+ {
+  "id": "ba053",
+  "path": "ausbau",
+  "category": "Wandbeläge",
+  "question": "Wie bewerten Sie die bauphysikalischen Eigenschaften von mit üblicher Wandfarbe gestrichener Raufasertapete, Glasfasertapete und textilen Wandbespannungen im Vergleich? Begründen Sie Ihre Annahme.",
+  "answer": "- **Raufaser mit Dispersionsfarbe**: Papier ist sorptionsfähig, aber die **Dispersionsfarbe** bildet einen Film, der mit jedem Anstrich dichter wird. Mäßig diffusionsoffen, geringe Feuchtepufferung, gut überstreichbar, kaschiert Unebenheiten.\n- **Glasfasertapete** (gestrichen): sehr robust, reißfest, **rissüberbrückend**, schwer entflammbar, abwaschbar. Das Glasgewebe selbst nimmt keine Feuchte auf, die Diffusion hängt vom Anstrich ab, eher gering. Sinnvoll in stark beanspruchten Räumen (Flure, öffentliche Bauten).\n- **Textile Wandbespannung**: offenporig, daher **diffusionsoffen** und **schallabsorbierend** (verkürzt den Nachhall), angenehme Haptik. Brennbar, staub- und geruchsempfindlich, schwer zu reinigen.\nBegründung: Entscheidend sind Porosität und Beschichtung. Filmbildende Farben verringern Sorption und Diffusion, offene Fasern erhöhen Absorption und Diffusion.",
+  "source": "Baukonstruktion und Ausbau PM 11 · Wandbeläge · Frage 53",
+  "sketch": false
+ },
+ {
+  "id": "ba054",
+  "path": "ausbau",
+  "category": "Wandbeläge",
+  "question": "Welche bauphysikalischen Eigenschaften und welchen Einsatzzweck sprechen Sie folgenden Wandputzen zu? Gipsputz, Lehmputz, Silikonharzputz.",
+  "answer": "- **Gipsputz**: Innenputz, sehr glatte, schnell zu verarbeitende Oberfläche, nimmt kurzzeitig Feuchte auf und gibt sie ab, nicht dauerhaft feuchtebeständig, nicht für außen. Leicht sauer (pH etwa 7), also nicht schimmelhemmend.\nEinsatz: Wohn- und Büroräume, häusliche Bäder nur außerhalb der Spritzwasserzone bzw. unter Abdichtung.\n- **Lehmputz**: hoch sorptionsfähig und damit hervorragender **Feuchtepuffer**, diffusionsoffen, bindet Gerüche, angenehmes Raumklima, reversibel. Nicht wasserfest, mechanisch weicher.\nEinsatz: Wohn- und Schlafräume, Altbau- bzw. Fachwerksanierung, Holzbau.\n- **Silikonharzputz**: **wasserabweisend** (hydrophob) und trotzdem diffusionsoffen, witterungsbeständig, verschmutzungsarm, elastisch.\nEinsatz: **außen**, z. B. als Oberputz auf WDVS bzw. Fassaden.",
+  "source": "Baukonstruktion und Ausbau PM 11 · Wandbeläge · Frage 54",
+  "sketch": false
+ },
+ {
+  "id": "ba055",
+  "path": "ausbau",
+  "category": "Bäder und Nassräume",
+  "question": "Nennen Sie je ein Beispiel für eine mäßige und eine hohe Spritzwasserbeanspruchung gemäß aktueller Normung.",
+  "answer": "Nach **DIN 18534-1** (Abdichtung von Innenräumen) gelten folgende Wassereinwirkungsklassen:\n- **W0-I (gering)**: z. B. Wandflächen über Waschbecken in Bädern, Bodenflächen ohne Ablauf mit seltener Wassereinwirkung (Gäste-WC).\n- **W1-I (mäßig)**: z. B. **Wandflächen über Badewannen und in Duschen** in häuslichen Bädern, Bodenflächen im häuslichen Bad **ohne Ablauf**.\n- **W2-I (hoch)**: z. B. **Bodenflächen mit Ablauf**, also bodengleiche Duschen, sowie Wandflächen von Duschen in Sport- bzw. Gewerbestätten.\n- **W3-I (sehr hoch)**: z. B. Umgänge von Schwimmbecken, Duschanlagen in Sportstätten, gewerbliche Küchen bzw. Großküchen.",
+  "source": "Baukonstruktion und Ausbau PM 11 · Bäder und Nassräume · Frage 55",
+  "sketch": false
+ },
+ {
+  "id": "ba056",
+  "path": "ausbau",
+  "category": "Bäder und Nassräume",
+  "question": "Abbildung (DIN 18534-1, Anhang A): zwei häusliche Bäder in Isometrie mit grau hervorgehobenen Flächen – links Badewanne mit Duschabtrennung, Boden hell; rechts bodengleiche Dusche bzw. Wanne, die gesamte Bodenfläche dunkelgrau. Interpretieren Sie die Skizzen und erläutern Sie die Bedeutung der grau hervorgehobenen Flächen. Worin bestehen die Unterschiede?",
+  "answer": "Die grauen Flächen kennzeichnen Bereiche, die einer **höheren Wassereinwirkungsklasse** zugeordnet und entsprechend **abzudichten** sind.\n- **Links**: Badewanne mit Duschabtrennung, der Boden hat **keinen Ablauf**. Wasser bleibt weitgehend im Wannenbereich. Die Wandflächen an Wanne bzw. Dusche gelten als W1-I (mäßig), die Bodenfläche ist ebenfalls höchstens W1-I.\n- **Rechts**: **bodengleiche Dusche** mit Bodenablauf. Wasser kann sich auf dem Boden verteilen, deshalb wird die **gesamte Bodenfläche** (dunkelgrau) der Klasse **W2-I (hoch)** zugeordnet und vollflächig abgedichtet, mit Gefälle zum Ablauf. Die Duschwände bleiben in W1-I.\nUnterschied: Der Bodenablauf bzw. die bodengleiche Dusche macht den ganzen Bodenbereich zur höher beanspruchten Fläche. Das bestimmt Abdichtung, Gefälle, Untergrund (z. B. keine Gipsbaustoffe in W2-I-Bodenflächen) und Anschlüsse.",
+  "source": "Baukonstruktion und Ausbau PM 11 · Bäder und Nassräume · Frage 56",
+  "sketch": false
+ },
+ {
+  "id": "ba057",
+  "path": "ausbau",
+  "category": "Bäder und Nassräume",
+  "question": "Nennen Sie einige Anforderungen an einen baulichen Untergrund (Boden/Wand), auf den eine Flächenabdichtung aufgebracht werden soll.",
+  "answer": "- **Tragfähig** und fest, keine losen Teile, keine Sinter- bzw. Trennschichten.\n- **Eben** (Ebenheitstoleranzen nach DIN 18202), ohne Grate, Nester und Kiesnester.\n- **Trocken**: Restfeuchte z. B. Zementestrich höchstens 2,0 CM-%, Calciumsulfatestrich höchstens 0,5 CM-%.\n- **Sauber**, staub-, öl- und fettfrei, keine Trennmittelreste.\n- **Rissfrei** bzw. nur zulässige Rissbreiten, Bewegungsfugen an der richtigen Stelle.\n- **Formstabil** und für die Wassereinwirkungsklasse geeignet (feuchteempfindliche Untergründe wie Gips nur bis zur zulässigen Klasse).\n- **Gefälle** bei Flächen mit Ablauf bereits im Untergrund (etwa 1–2 %).\n- Kanten gebrochen bzw. Hohlkehlen. Durchdringungen fest und mit Flansch vorbereitet.\n- Gegebenenfalls **grundiert** nach Herstellervorgabe.",
+  "source": "Baukonstruktion und Ausbau PM 11 · Bäder und Nassräume · Frage 57",
+  "sketch": false
+ },
+ {
+  "id": "ba058",
+  "path": "ausbau",
+  "category": "Bäder und Nassräume",
+  "question": "Abbildung: Raumecke einer Dusche im häuslichen Bad in Isometrie, Schichten nummeriert: Wand, Dichtband in Ecke und Boden, Bodenrinne, Manschette an der Armatur, Abdichtungsschicht, Fliesenkleber, Fliesen, elastische Fuge. Wie bezeichnet man das Abdichtungssystem und welches sind seine wesentlichen Bestandteile?",
+  "answer": "Das System heißt **Verbundabdichtung**, genauer **AIV** (Abdichtung im Verbund mit Fliesen und Platten, früher „Dichtschlämme“ bzw. „Flüssigabdichtung“). Die Abdichtung liegt direkt unter dem Fliesenkleber und ist fest mit Untergrund und Belag verbunden.\nBestandteile:\n- **Untergrund** (Wand bzw. Estrich) und **Grundierung**.\n- **Flüssig aufgebrachte Abdichtung** (AIV-F): Polymerdispersion, zementäre mineralische Dichtschlämme oder Reaktionsharz, in mindestens zwei Lagen mit geforderter Mindestschichtdicke. Alternativ bahnenförmig (AIV-B).\n- **Dichtbänder** in den Ecken (Wand–Wand, Wand–Boden) und über Bewegungsfugen, in die Abdichtung eingebettet.\n- **Dichtmanschetten** an Rohrdurchführungen bzw. Armaturen, Ablauf bzw. Rinne mit **Klebe- bzw. Dichtflansch**.\n- **Fliesenkleber** (Dünnbett) und **Fliesen bzw. Platten**.\n- **Elastische Fugen** (Silikon) in Ecken und an Anschlüssen.",
+  "source": "Baukonstruktion und Ausbau PM 11 · Bäder und Nassräume · Frage 58",
+  "sketch": true
+ },
+ {
+  "id": "ba059",
+  "path": "ausbau",
+  "category": "Bäder und Nassräume",
+  "question": "Worin besteht die Problematik einer Flächenabdichtung mit Folien oder Bahnen in häuslichen Bädern? Worin besteht die gängige Praxis?",
+  "answer": "Problematik klassischer Bahnenabdichtung **unter dem Estrich**:\n- Wasser, das durch Fugen bzw. Belag dringt, gelangt **in den Estrich und die Dämmschicht** oberhalb der Abdichtung. Es staut sich dort, kann kaum abtrocknen, es drohen Schimmel, Geruch und Schäden.\n- Lose verlegte Bahnen haben keine Haftung für Fliesen, Anschlüsse an Wände, Rohre und Abläufe sind aufwendig und fehleranfällig (Falten, Überlappungen).\n- Größere Aufbauhöhe und Gefahr der Beschädigung beim Estricheinbau.\nGängige Praxis:\n- **Abdichtung im Verbund (AIV)** direkt unter den Fliesen: Wasser wird schon oberhalb des Estrichs abgefangen, der Estrich bleibt trocken.\n- Zum Einsatz kommen flüssige Abdichtungen oder **verklebte Dichtbahnen** (AIV-B, Dichtvlies) mit Dichtbändern und Manschetten, nach DIN 18534.",
+  "source": "Baukonstruktion und Ausbau PM 11 · Bäder und Nassräume · Frage 59",
+  "sketch": false
+ },
+ {
+  "id": "ba060",
+  "path": "ausbau",
+  "category": "Bäder und Nassräume",
+  "question": "Was ist bei Fugen und Anschlüssen im Spritzwasserbereich zu beachten? Erläutern Sie die Begriffe Primär- und Sekundärabdichtung.",
+  "answer": "- **Elastische Fugen** (Silikon) an Ecken, Wannenrand und Anschlüssen sind **Wartungsfugen**. Sie altern, reißen und müssen regelmäßig erneuert werden. Sie sind **keine Abdichtung** im Sinne der Norm.\n- Darunter müssen die Fugen durch **Dichtbänder** bzw. Dichtecken in der Abdichtungsebene überbrückt sein, Bewegungen werden dort aufgenommen.\n- Wannen mit **Wannendichtband** in die Abdichtung einbinden, Rohrdurchführungen mit **Manschetten**.\nBegriffe:\n- **Primärabdichtung**: die wasserführende Oberfläche, also Fliesen, Fugen und Silikon. Sie leitet den größten Teil des Wassers ab, ist aber nicht vollständig dicht.\n- **Sekundärabdichtung**: die eigentliche Abdichtungsschicht darunter (AIV bzw. Verbundabdichtung). Sie hält das durchdringende Wasser zurück und schützt die Konstruktion.",
+  "source": "Baukonstruktion und Ausbau PM 11 · Bäder und Nassräume · Frage 60",
+  "sketch": false
+ },
+ {
+  "id": "ba061",
+  "path": "ausbau",
+  "category": "Bäder und Nassräume",
+  "question": "Wie bewerten Sie die Funktionsfähigkeit einer zweiten Entwässerungsebene unterhalb eines Fliesenbelags? Was folgt daraus für den Anschluss einer bodengleichen Rinne?",
+  "answer": "Bewertung: Bei der Verbundabdichtung ist der Fliesenkleber **vollflächig** zwischen Abdichtung und Fliese. Eine echte, durchlässige **zweite Entwässerungsebene** gibt es praktisch nicht. Eingedrungenes Wasser verteilt sich nur langsam im Kleber bzw. Fugenmörtel und fließt kaum zum Ablauf. Als planmäßige Entwässerung ist sie **nicht funktionsfähig**, die Abdichtung muss Wasser zurückhalten, nicht abführen.\nFolgen für die Rinne:\n- Wasser muss **an der Belagsoberfläche** zum Ablauf geführt werden: **Gefälle im Belag** (etwa 1–2 %) zur Rinne, Belagskante an die Rinne angepasst.\n- Die Abdichtung muss **dicht und fest an die Rinne angeschlossen** sein, über einen werkseitigen **Klebeflansch** bzw. ein Dichtvlies, in die AIV eingebettet.\n- Rinne höhengerecht und mit Gefälle einbauen, Randdämmstreifen bzw. Fugen sauber ausbilden.\n- Gegebenenfalls Abläufe mit Zusatzentwässerung der Abdichtungsebene, die aber nur begrenzt wirkt.",
+  "source": "Baukonstruktion und Ausbau PM 11 · Bäder und Nassräume · Frage 61",
+  "sketch": false
+ },
+ {
+  "id": "ba062",
+  "path": "ausbau",
+  "category": "Bäder und Nassräume",
+  "question": "Was ist bei der Planung von Großküchen hinsichtlich Bodenaufbau und Bodenbelag besonders zu beachten?",
+  "answer": "Großküchen sind **W3-I** (sehr hohe Wassereinwirkung) und hoch belastet:\n- **Abdichtung**: hochwertige, chemikalienbeständige Abdichtung (bahnenförmig bzw. Reaktionsharz), an alle Wände hochgeführt, sorgfältig an Rinnen und Abläufe angeschlossen.\n- **Gefälle** zu Rinnen bzw. Abläufen (etwa 1,5–2 %), genügend Bodenrinnen vor Geräten, Fettabscheider.\n- **Rutschhemmung**: Bewertungsgruppe etwa **R12 mit Verdrängungsraum V4** (nach DGUV bzw. ASR) wegen Fett und Wasser.\n- **Belag**: säure-, fett- und laugenbeständig, Temperaturwechsel und Heißwasser aushaltend, z. B. Feinsteinzeug-Profilplatten mit **Reaktionsharzfugen** (Epoxid) oder Kunstharzbeschichtung.\n- **Hygiene**: fugenarme Flächen, **Hohlkehlsockel**, leicht zu reinigen.\n- **Belastbarkeit**: hohe Punkt- und Rolllasten (Geräte, Transportwagen). Estrich bzw. Verbundestrich entsprechend auslegen, schwimmende Aufbauten nur, wenn die Abdichtung darüberliegt.\n- Bewegungsfugen und Anschlüsse an Geräte- und Installationssockel planen.",
+  "source": "Baukonstruktion und Ausbau PM 11 · Bäder und Nassräume · Frage 62",
+  "sketch": false
+ },
+ {
+  "id": "ba063",
+  "path": "ausbau",
+  "category": "Türen",
+  "question": "Welche qualitativen Mindestanforderungen muss eine Hauseingangstür im Regelfall erfüllen?",
+  "answer": "- **Wärmeschutz**: niedriger U-Wert des Türelements (GEG-Referenz für Außentüren U_D ≤ 1,8 W/(m²K), heute oft deutlich besser).\n- **Luft- und Schlagregendichtheit**: umlaufende Dichtungen, dichter Bodenanschluss, Schwelle mit Wasserabführung.\n- **Formstabilität / Klimafestigkeit**: Die Tür darf sich trotz Temperatur- und Feuchteunterschied zwischen innen und außen nur gering verziehen (Klimaklasse, Verformungsprüfung). Sonst wird sie undicht und schließt nicht mehr.\n- **Einbruchhemmung**: empfohlen mindestens **RC2** (DIN EN 1627) mit Mehrfachverriegelung, Schutzbeschlag und Bandseitensicherung.\n- **Mechanische Festigkeit und Dauerfunktion**: Bänder, Schloss und Beschläge für die Nutzungsfrequenz ausgelegt.\n- **Schallschutz** und gegebenenfalls **Barrierefreiheit**: lichte Breite mindestens 90 cm, Schwelle höchstens 2 cm.\n- Witterungsbeständige Oberflächen und konstruktiver Holzschutz.",
+  "source": "Baukonstruktion und Ausbau PM 11 · Türen · Frage 63",
+  "sketch": false
+ },
+ {
+  "id": "ba064",
+  "path": "ausbau",
+  "category": "Türen",
+  "question": "Abbildung: Schnitte und Isometrien glatter Türblätter mit unterschiedlichen Einlagen (Röhrenspan, Vollspan, Wabe, Massivholz), mit Rahmenhölzern, Decklagen und Kantenumleimern; Teile nummeriert. Welche prinzipiellen Unterschiede kennen Sie hinsichtlich des konstruktiven Aufbaus von glatten Türblättern? Erläutern Sie Aufbau und Funktion der Bauteile.",
+  "answer": "Glatte (Sperr-)Türblätter bestehen aus **Rahmen, Einlage und beidseitigen Decklagen**, symmetrisch aufgebaut („abgesperrt“), damit sie sich nicht verziehen.\nUnterschiede nach der **Einlage**:\n- **Wabeneinlage** (Papierwabe): sehr leicht und günstig, geringe Stabilität und Schalldämmung, nur für einfache Innentüren.\n- **Röhrenspaneinlage** (Spanplatte mit Röhren): mittleres Gewicht, gute Formstabilität, Standard für Innentüren.\n- **Vollspaneinlage** (massive Spanplatte): schwer, gute Schalldämmung, formstabil, Basis für Schallschutz- und Brandschutztüren.\n- **Stab- bzw. Massivholzeinlage** oder Mehrschichtkern: sehr stabil, für hochwertige und Außentüren.\nBauteile:\n- **Rahmenhölzer** (Massivholz bzw. LVL) umlaufend für Stabilität und Befestigung der Bänder, **Schlossklotz** bzw. -verstärkung im Schlossbereich.\n- **Decklagen** (HDF, Sperrholz) als Absperrschicht, darauf **Deckfurnier bzw. Schichtstoff** als sichtbare Oberfläche.\n- **Kantenumleimer** schützen die Kanten.\n- Bei Außentüren zusätzlich **Dämmung** (PU, XPS) und eine **Dampfsperre** (z. B. Aluminium) in der Einlage.",
+  "source": "Baukonstruktion und Ausbau PM 11 · Türen · Frage 64",
+  "sketch": false
+ },
+ {
+  "id": "ba065",
+  "path": "ausbau",
+  "category": "Türen",
+  "question": "Abbildung: zwei Horizontalschnitte durch den seitlichen Anschluss einer Haustür in der Mauerwerksleibung: Blendrahmen mit Falz, gefälztes Türblatt mit Dichtung, Maße Rahmenbreite, lichtes Durchgangsmaß und Rohbaumaß. Welche Anschlagsart ist typisch für den Einbau einer Haustür? Erklären Sie die Bauweise.",
+  "answer": "Typisch ist der Einbau mit **Blendrahmen hinter einem Innenanschlag** (Maueranschlag). Die Tür öffnet **nach innen**.\n- Der **Blendrahmen** sitzt raumseitig hinter dem Mauerwerksanschlag. Das Mauerwerk überdeckt die Fuge von außen und schützt sie vor Schlagregen und Wind.\n- Das **Türblatt** ist **gefälzt** (gegebenenfalls Doppelfalz) und schlägt in den Falz des Blendrahmens, mit einer bzw. zwei **umlaufenden Dichtungsebenen**.\n- **Anschlussfuge** zwischen Rahmen und Wand: innen luftdicht (Folie bzw. Band), Mitte gedämmt, außen schlagregendicht und diffusionsoffen (Kompriband), nach dem Prinzip „innen dichter als außen“.\n- Unten eine **Schwelle bzw. Wetterschenkel** mit Wasserableitung, bei Barrierefreiheit eine Magnet- bzw. Absenkdichtung.\n- Maße: Rohbaumaß minus Einbaufuge = Blendrahmenaußenmaß. Lichtes Durchgangsmaß = Rohbaumaß minus Rahmenbreiten.",
+  "source": "Baukonstruktion und Ausbau PM 11 · Türen · Frage 65",
+  "sketch": true
+ },
+ {
+  "id": "ba066",
+  "path": "ausbau",
+  "category": "Türen",
+  "question": "Warum wird eine Haustür aus Massivholz immer in Rahmenbauweise gefertigt? Welche physikalischen Probleme entstehen durch diese klassische Türkonstruktion?",
+  "answer": "Holz **quillt und schwindet quer zur Faser** stark (tangential bis etwa 10 %, längs nur etwa 0,1–0,3 %). Ein breites massives Türblatt würde sich verziehen, schüsseln und reißen.\nBei der **Rahmenbauweise** bilden schmale Rahmenhölzer (Längsfasern formstabil) mit Schlitz und Zapfen bzw. Dübeln einen steifen Rahmen. Die **Füllungen** sitzen lose in Nuten und können frei arbeiten, ohne den Rahmen zu verformen.\nPhysikalische Probleme:\n- **Klimadifferenz**: Außen ist es kalt und feucht, innen warm und trocken. Unterschiedliches Quellen bzw. Schwinden lässt die Tür sich **verwerfen** (Bimetall-Effekt), sie wird undicht und klemmt.\n- **Fugen** zwischen Füllung und Rahmen sind **luft- und wärmetechnisch undicht**. Schwundrisse und Lichtspalte entstehen.\n- **Geringe Wärmedämmung** der Massivholzfüllung, Wärmebrücke, Tauwassergefahr innen.\n- Feuchtigkeit dringt in Fugen und Hirnholz ein, Pflegeaufwand.\nAbhilfe heute: Rahmen aus lamelliertem Holz, gedämmte und **aufgedoppelte** Türblätter mit Sperrschicht.",
+  "source": "Baukonstruktion und Ausbau PM 11 · Türen · Frage 66",
+  "sketch": false
+ },
+ {
+  "id": "ba067",
+  "path": "ausbau",
+  "category": "Türen",
+  "question": "Abbildung: Horizontalschnitte einer Haustür mit Blendrahmen, deren Türblatt aus einem gedämmten Kern mit Sperrschicht und einer zusätzlichen äußeren Brett- bzw. Plattenlage besteht; Bauteile mit a bis f bezeichnet. Was ist unter einem „aufgedoppelten Türblatt“ zu verstehen? Erläutern Sie den prinzipiellen Aufbau und die Wirkungsweise der einzelnen Komponenten.",
+  "answer": "Ein **aufgedoppeltes Türblatt** besteht aus einem stabilen, gedämmten **Trägertürblatt**, auf das außen (oder beidseitig) eine zusätzliche **Aufdoppelung** aus Profilbrettern bzw. Platten aufgebracht wird. Die Aufdoppelung prägt das Erscheinungsbild und schützt vor Witterung, der Kern sorgt für Formstabilität, Dämmung und Dichtheit.\nKomponenten (Beispiel):\n- **Rahmen bzw. Kern** aus Massivholz bzw. Lagenholz mit **Dämmeinlage** (PU, XPS, Kork): Formstabilität und Wärmeschutz.\n- **Dampfsperre bzw. Sperrschicht** (z. B. Aluminium) auf der warmen Seite: verhindert Feuchtediffusion in die Dämmung und die Verformung durch Feuchtewechsel.\n- **Decklagen** (Sperrholz bzw. HDF): Absperrung und Aussteifung.\n- **Aufdoppelung** (Bretter bzw. Profilplatten, gegebenenfalls auf Lattung hinterlüftet): Wetterschutz und Gestaltung. Sie darf arbeiten, ohne den Kern zu verformen.\n- **Falz mit Dichtung(en)**, gegebenenfalls Doppelfalz und Anschlagdichtung: Luft- und Schlagregendichtheit.\n- **Blendrahmen und Bekleidung** innen bzw. außen.",
+  "source": "Baukonstruktion und Ausbau PM 11 · Türen · Frage 67",
+  "sketch": false
+ },
+ {
+  "id": "ba068",
+  "path": "ausbau",
+  "category": "Türen",
+  "question": "Welche Maßnahmen des konstruktiven Holzschutzes halten Sie im Bereich einer Haustür für die geeignetsten? (2 Nennungen mit Erläuterung)",
+  "answer": "- **Wasser ableiten, statt eindringen lassen**: **Wetterschenkel** mit Tropfnase am unteren Türblatt und eine **Schwelle mit Gefälle** nach außen. Das Wasser wird von der Fuge weggeführt, Hirnholz und Falz bleiben trocken.\n- **Witterungsschutz durch Überdachung bzw. Rücksprung**: Vordach oder zurückgesetzter Eingang (Nische). Die Tür wird nicht direkt beregnet, die Klimabelastung sinkt deutlich.\n- Weitere: **Spritzwasserabstand** zum Gelände bzw. Belag, keine waagerechten Flächen, Kanten gerundet bzw. abgeschrägt, **Hirnholz abdecken**, hinterlüftete Aufdoppelung, Schlagregenschutz der Anschlussfuge.",
+  "source": "Baukonstruktion und Ausbau PM 11 · Türen · Frage 68",
+  "sketch": false
+ },
+ {
+  "id": "ba069",
+  "path": "ausbau",
+  "category": "Türen",
+  "question": "Worauf ist bei der Auswahl der Türbänder hinsichtlich Belastbarkeit und Einbruchschutz besonders zu achten?",
+  "answer": "Belastbarkeit:\n- Bänder nach **Türgewicht und -breite** sowie Nutzungshäufigkeit auswählen (Bandklasse nach DIN EN 1935), bei schweren Haustüren **drei Bänder**.\n- Ausreichend tiefe, solide **Verschraubung** in Rahmen und Türblatt (Verstärkungen bzw. Gegenplatten).\n- **Einstellbarkeit** (3D-verstellbar), damit die Tür dauerhaft dicht anliegt.\nEinbruchschutz:\n- **Bandseitensicherung** (Hinterhaken bzw. Sicherungsbolzen): Die Tür kann auch bei abgetrennten Bändern nicht ausgehebelt werden.\n- Bänder mit **nicht von außen lösbarer** Befestigung, Bandstifte gegen Herausziehen gesichert.\n- **Verdeckt liegende Bänder** bieten keinen Angriffspunkt.\n- Abstimmung mit der geforderten **Widerstandsklasse** (RC2) des Gesamtelements.",
+  "source": "Baukonstruktion und Ausbau PM 11 · Türen · Frage 69",
+  "sketch": false
+ },
+ {
+  "id": "ba070",
+  "path": "ausbau",
+  "category": "Türen",
+  "question": "Beschreiben Sie den Grundriss einer Innentür mit Futter und Bekleidung.",
+  "answer": "Im Horizontalschnitt:\n- **Wandöffnung** mit Putz. Das **Futter** (Futterbrett) bekleidet die Leibung über die gesamte Wanddicke einschließlich Putz.\n- Auf der **Bandseite** liegt die **Falzbekleidung**: Sie überdeckt die Fuge zur Wand und bildet den **Falz**, in den das gefälzte Türblatt anschlägt. Hier sitzen Bänder und Dichtung.\n- Auf der **Gegenseite** liegt die **Zierbekleidung**, die die Fuge zwischen Futter und Wand abdeckt. Meist ist sie über Feder bzw. Nut verstellbar, um Wandtoleranzen auszugleichen.\n- Das **Türblatt** ist gefälzt (Standard) oder stumpf einschlagend (flächenbündig mit verdeckten Bändern).\n- Zwischen Futter und Wand befestigen **Montageschaum bzw. Keile** die Zarge.\n- Maße: Wandöffnung (Rohbaurichtmaß), Futterbreite = Wanddicke, lichtes Durchgangsmaß zwischen den Falzen.",
+  "source": "Baukonstruktion und Ausbau PM 11 · Türen · Frage 70",
+  "sketch": true
+ },
+ {
+  "id": "ba071",
+  "path": "ausbau",
+  "category": "Türen",
+  "question": "Welche zwei Einbauprinzipien für Schiebetüren kennen Sie? Was ist dabei jeweils zu beachten?",
+  "answer": "- **Vor der Wand laufend** (Aufputz-Schiebetür): Das Türblatt hängt an einer **sichtbaren bzw. verblendeten Laufschiene** über der Öffnung und gleitet vor der Wand.\nZu beachten: Neben der Öffnung braucht es eine **freie Wandfläche** in Türblattbreite (keine Schalter, Steckdosen, Bilder, Heizkörper). Wegen umlaufender Spalte ist der **Schall- und Geruchsschutz schlecht**. Die Laufschiene muss tragfähig befestigt werden.\n- **In der Wand laufend** (Einbau-Schiebetür mit Schiebetürkasten bzw. Tasche): Das Türblatt verschwindet in einem Wandhohlraum.\nZu beachten: Der Wandabschnitt neben der Öffnung (mindestens Türblattbreite) kann **keine Installationen, Lasten bzw. Hängeschränke** aufnehmen. Es braucht eine ausreichende Wanddicke (Kasten plus Beplankung), die Revisionierbarkeit der Laufschiene muss gesichert sein, ebenso die Statik (Sturz, Kasten als Systembauteil).",
+  "source": "Baukonstruktion und Ausbau PM 11 · Türen · Frage 71",
+  "sketch": false
+ },
+ {
+  "id": "ba072",
+  "path": "ausbau",
+  "category": "Türen",
+  "question": "Wie würden Sie die Bandarten „Einbohrband“, „Lappenband“ und „Kombiband“ hinsichtlich ihrer konstruktiven Qualität und ihres Gebrauchskomforts beurteilen? Welches der drei Bänder würden Sie Ihrem Bauherrn empfehlen?",
+  "answer": "- **Einbohrband**: Rahmen- und Flügelteil werden mit Gewindezapfen eingebohrt bzw. eingeschraubt. Einfach, günstig, für leichte Innentüren. Begrenzt tragfähig und nur eingeschränkt verstellbar (Höhe, kaum seitlich), kann bei schweren Türen absacken.\n- **Lappenband** (Fitschen- bzw. Aufschraubband): Flache Lappen werden in Rahmen und Türblatt eingelassen und verschraubt. Robust, traditionell, gut belastbar. Kaum nachstellbar, sichtbar, erfordert genaue Montage.\n- **Kombiband**: verbindet ein Einbohrteil (Türblatt) mit einem Rahmenteil zum Anschrauben bzw. für eine Bandaufnahme (z. B. in Stahlzargen) oder kombiniert beide Techniken. **Höhere Tragfähigkeit** und meist **dreidimensional verstellbar**, sauberer Lauf.\nEmpfehlung: für Wohnhaus-Innentüren das **Kombiband** (bzw. ein verstellbares System). Es ist gut belastbar, lässt sich nachjustieren und ist dauerhaft komfortabel. Lappenbänder gestalterisch bei historischen Türen, Einbohrbänder nur bei leichten, preiswerten Türen.",
+  "source": "Baukonstruktion und Ausbau PM 11 · Türen · Frage 72",
+  "sketch": false
+ },
+ {
+  "id": "ba073",
+  "path": "ausbau",
+  "category": "Türen",
+  "question": "Welche Maßnahmen sind neben dem Einsatz einer Mehrfachverriegelung erforderlich, um einen wirkungsvollen Einbruchschutz eines gebäudeabschließenden Bauelements zu gewährleisten?",
+  "answer": "Einbruchschutz funktioniert nur als **geprüftes Gesamtsystem** (Widerstandsklasse **RC2** bzw. höher nach DIN EN 1627):\n- **Stabiles Türblatt und stabiler Rahmen**, verwindungssteif, mit Verstärkungen.\n- **Schutzbeschlag** mit Zylinderabdeckung bzw. Ziehschutz, **Profilzylinder** mit Bohr- und Ziehschutz, nicht überstehend.\n- **Bandseitensicherung** gegen Aushebeln auf der Bandseite.\n- **Verstärkte Schließbleche**, tief im Mauerwerk bzw. in Hinterfütterung verankert.\n- Gegebenenfalls **einbruchhemmende Verglasung** (P4A, VSG) in Lichtausschnitten bzw. Seitenteilen.\n- **Fachgerechte Montage**: druckfeste Hinterfütterung an Schließ- und Bandpunkten, Befestigungsabstände gemäß Prüfzeugnis, Montagebescheinigung.\n- Ergänzend: Beleuchtung, Sichtbeziehungen, gegebenenfalls Alarm.",
+  "source": "Baukonstruktion und Ausbau PM 11 · Türen · Frage 73",
+  "sketch": false
+ },
+ {
+  "id": "ba074",
+  "path": "ausbau",
+  "category": "Türen",
+  "question": "Welche Dämmmaterialien empfehlen Sie, wenn Sie Ihre Hauseingangstür sowohl wärme- als auch schallschützend ausrüsten wollen? Erläutern Sie die Wirkungsweise Ihrer Materialwahl.",
+  "answer": "Empfehlung: eine **Kombination aus Wärmedämmkern und schwerer bzw. entkoppelter Schicht**, z. B. PU- bzw. PIR-Hartschaum (oder XPS, Kork) plus eine schwere Einlage (Vollspanplatte, Schwerfolie bzw. Bitumenschwerplatte) bzw. Mineralwolle in einem mehrschaligen Aufbau.\nWirkungsweise:\n- **Wärmeschutz**: Hartschäume schließen Gas bzw. Luft in kleinen Zellen ein (λ etwa 0,025–0,035 W/(mK)) und verringern so die Wärmeleitung. Leicht und formstabil.\n- **Schallschutz**: braucht **Masse** (Massegesetz) und **entkoppelte Schalen** (Masse-Feder-Masse). Schwere Einlagen erhöhen die flächenbezogene Masse, weiche faserige Dämmung (Mineralwolle) dämpft Hohlraumresonanzen. Harter Schaum allein ist schalltechnisch schwach (steif).\n- Entscheidend sind zusätzlich **umlaufend dichte Falze** (doppelte Dichtungsebene, Absenkdichtung unten). Schall und Wärme gehen sonst durch die Fugen.",
+  "source": "Baukonstruktion und Ausbau PM 11 · Türen · Frage 74",
+  "sketch": false
+ },
+ {
+  "id": "ba075",
+  "path": "ausbau",
+  "category": "Türen",
+  "question": "Der Handwerker weist darauf hin, dass die Wärmedämmung in der Hohlraumkonstruktion Ihres Türblatts vor eindringender Feuchtigkeit geschützt werden muss. Beschreiben Sie den Türaufbau in den Bereichen Falz und Lichtausschnitt.",
+  "answer": "Grundsatz: Die Dämmung wird **allseitig eingekapselt**, raumseitig dampfdicht, außen wasserdicht, mit massiven Rändern.\n**Falz**:\n- Umlaufend ein **Massivholz- bzw. Lagenholzrahmen** als Falzholz, die Dämmung reicht nicht bis an die Kante.\n- **Dampfsperre** (z. B. Aluminium) innen vollflächig und bis an den Rahmen geführt.\n- Kanten mit **Umleimer bzw. Versiegelung**, Falz mit umlaufenden **Dichtungen** (gegebenenfalls Doppelfalz). Unten Wetterschenkel bzw. Bodendichtung.\n**Lichtausschnitt**:\n- Rund um den Ausschnitt ebenfalls ein **massiver Ausschnittrahmen**, damit die Dämmung nicht offen liegt.\n- Die Dampfsperre wird am Ausschnitt **umlaufend dicht angeschlossen**.\n- Verglasung (Isolierglas) mit **Vorlegeband bzw. Dichtstoff** und Glasleisten (Glasleiste innen, außen dichte Versiegelung), Glasfalz mit **Dampfdruckausgleich bzw. Entwässerung** nach außen.\n- Die untere Glasleiste außen mit Gefälle, damit Wasser abläuft und nicht in den Kern dringt.",
+  "source": "Baukonstruktion und Ausbau PM 11 · Türen · Frage 75",
+  "sketch": true
+ },
+ {
+  "id": "ba076",
+  "path": "ausbau",
+  "category": "Fenster",
+  "question": "Welche drei Anschlagsarten für den Fenstereinbau im Mauerwerk kennen Sie? Bewerten Sie die daraus resultierenden Eigenschaften.",
+  "answer": "- **Innenanschlag**: Das Fenster sitzt raumseitig hinter einem Mauerwerksanschlag, der außen vorsteht. Die Fuge ist von außen gut gegen **Schlagregen und Wind** geschützt, Winddruck presst den Rahmen gegen den Anschlag. Wärmebrückenarm, wenn das Fenster in der Dämmebene liegt. Typisch in Norddeutschland. Montage von innen, die Fenstergröße ist durch den Anschlag festgelegt.\n- **Außenanschlag**: Das Fenster sitzt außen vor einem Anschlag (der innere Wandteil steht vor). Der Rahmen ist stärker bewittert, Winddruck kann den Rahmen vom Anschlag wegdrücken, deshalb höherer Befestigungs- und Dichtungsaufwand. Selten, gegebenenfalls bei nach außen öffnenden Fenstern.\n- **Ohne Anschlag (stumpfer Einbau)**: in glatter Leibung. Einfach und flexibel, Fenster in beliebiger Lage (z. B. in der Dämmebene, auch Vorwandmontage). Die Fuge ist aber ungeschützt, Schlagregen- und Luftdichtheit hängen ganz von den **Dichtbändern bzw. Folien** ab (RAL-Montage). Heute am häufigsten.",
+  "source": "Baukonstruktion und Ausbau PM 11 · Fenster · Frage 76",
+  "sketch": true
+ },
+ {
+  "id": "ba077",
+  "path": "ausbau",
+  "category": "Fenster",
+  "question": "Welche Öffnungsarten für Fensterflügel kennen Sie? Worauf ist im Einzelfall hinsichtlich der Bewitterung besonders zu achten?",
+  "answer": "Öffnungsarten:\n- **Drehflügel**, **Kippflügel**, **Drehkippflügel** (Standard).\n- **Klappflügel** (oben angeschlagen, nach außen), **Schwingflügel** (horizontale Mittelachse), **Wendeflügel** (vertikale Mittelachse).\n- **Schiebe- bzw. Hebeschiebeflügel**, **Parallel-Schiebe-Kippflügel**, **Senkklapp- bzw. Ausstellflügel**, **Faltflügel**.\nBewitterung:\n- **Nach außen öffnende** bzw. ausstellende Flügel (Klapp-, Schwing-, Wende-, Ausstellflügel) stehen geöffnet im Regen und Wind. Außenflächen, Beschläge und Falze werden nass, Wasser kann bei Schwing- bzw. Wendeflügeln über die Flügelhälfte nach innen laufen. Windsicherung (Feststeller) nötig.\n- **Kippstellung** bei Regen und Wind: Wasser- und Feuchteeintrag, Einbruchgefahr.\n- **Schiebeflügel**: Laufschiene bzw. Schwelle muss zuverlässig **entwässert** werden, Dichtungen über Bürsten sind schwächer.\n- Unten immer **Wasserableitung** (Wetterschenkel bzw. Regenschutzschiene, Entwässerungsschlitze), Fensterbank mit Gefälle und Tropfkante.",
+  "source": "Baukonstruktion und Ausbau PM 11 · Fenster · Frage 77",
+  "sketch": false
+ },
+ {
+  "id": "ba078",
+  "path": "ausbau",
+  "category": "Fenster",
+  "question": "Abbildung: drei Vertikalschnitte durch Holzfenster (Flügel- und Rahmenquerschnitte mit Maßen): links ein Flügel mit einer Scheibe, Mitte ein dickerer Flügel mit Mehrscheiben-Isolierglas und Mitteldichtung, rechts zwei miteinander verbundene Flügel mit je eigener Verglasung. Erläutern Sie den prinzipiellen Unterschied der Verglasungsvarianten und deren Wirkweisen.",
+  "answer": "- **Einfachverglasung** (eine Scheibe im Einfachflügel): Kaum Wärmeschutz (U etwa 5,8 W/(m²K)), kalte Scheibe mit Tauwasser. Nur noch im Bestand bzw. Denkmal.\n- **Isolierverglasung im Einfachfenster** (Mehrscheiben-Isolierglas, Scheibenzwischenraum hermetisch verschlossen, Edelgasfüllung, Low-E-Beschichtung, warme Kante): Ruhende Gasschicht und Beschichtung senken Wärmeleitung und Strahlung (U_g etwa 1,1 bei 2-fach, 0,5–0,7 bei 3-fach). Breitere Flügel, Mitteldichtung. Heutiger Standard.\n- **Verbundfenster** (zwei Flügel hintereinander, miteinander verbunden, öffnen gemeinsam, zum Reinigen trennbar): Zwischen den Scheiben liegt ein belüfteter, ruhender Luftraum, der Wärme und vor allem **Schall** dämmt. Im Zwischenraum kann Sonnenschutz liegen. Die innere Ebene muss dichter sein als die äußere, sonst entsteht Tauwasser im Zwischenraum.\nHinweis: mit der Skriptabbildung abgleichen.",
+  "source": "Baukonstruktion und Ausbau PM 11 · Fenster · Frage 78",
+  "sketch": false
+ },
+ {
+  "id": "ba079",
+  "path": "ausbau",
+  "category": "Fenster",
+  "question": "Wann kommt auch bei modernen Bauten ein Kastenfenster zum Einsatz? Welche bauphysikalischen Vorteile hat diese Konstruktionsart?",
+  "answer": "Einsatz:\n- **Hohe Schallschutzanforderungen**: Verkehrslärm, Flughafen, Hauptstraßen, Hotels.\n- **Denkmalschutz bzw. Altbausanierung**: Die historische äußere Ebene bleibt, innen wird eine neue Ebene ergänzt.\n- **Hochhäuser bzw. windexponierte Lagen**: natürliche Lüftung über den Zwischenraum, geschützter Sonnenschutz.\nBauphysikalische Vorteile:\n- **Sehr gute Schalldämmung** durch großen Abstand der beiden entkoppelten Ebenen (oft 10–20 cm), R_w bis über 50 dB.\n- **Guter Wärmeschutz** durch das ruhende Luftpolster.\n- **Sonnenschutz im Zwischenraum** wind- und witterungsgeschützt, aber vor der inneren Ebene wirksam.\n- Möglichkeit der **Lüftung** bei geöffneter innerer bzw. äußerer Ebene, Pufferwirkung.",
+  "source": "Baukonstruktion und Ausbau PM 11 · Fenster · Frage 79",
+  "sketch": false
+ },
+ {
+  "id": "ba080",
+  "path": "ausbau",
+  "category": "Fenster",
+  "question": "Kann bei einem Kastenfenster auch eine Isolierverglasung eingesetzt werden? Wenn ja, auf der Außen- oder Innenseite des Kastens – und warum?",
+  "answer": "Ja, und zwar **auf der Innenseite** (innere Fensterebene).\nBegründung: Feuchteschutz nach dem Prinzip **„innen dichter als außen“**:\n- Die innere Ebene mit Isolierglas und guten Dichtungen ist dicht und warm. Es gelangt wenig feuchte Raumluft in den Zwischenraum.\n- Die äußere Ebene (Einfachglas, etwas undichter) bleibt kälter, lässt aber eindringende Feuchte nach außen abziehen.\n- Säße die Isolierverglasung außen, wäre die äußere Ebene dichter als die innere. Feuchte Raumluft würde in den Zwischenraum strömen, sich dort stauen und an der kalten Innenseite der Außenscheibe bzw. an Rahmen als **Tauwasser** niederschlagen (Schimmel, Holzschäden).",
+  "source": "Baukonstruktion und Ausbau PM 11 · Fenster · Frage 80",
+  "sketch": false
+ },
+ {
+  "id": "ba081",
+  "path": "ausbau",
+  "category": "Fenster",
+  "question": "Wie ist ein Kastenfenster mit zwei hintereinanderliegenden isolierverglasten Fensterebenen bauphysikalisch zu bewerten?",
+  "answer": "- **Wärme- und Schallschutz** sind sehr gut, aber meist **überdimensioniert** und teuer. Schwer, aufwendig zu reinigen und zu warten.\n- **Feuchteproblem**: Ist auch die äußere Ebene dicht, kann Feuchte, die durch die innere Ebene in den Zwischenraum gelangt, kaum noch entweichen. Das Prinzip „innen dichter als außen“ muss trotzdem eingehalten werden, die äußere Ebene braucht gezielte **Belüftungsöffnungen** zum Außenraum.\n- **Sommerliche Überhitzung** im Zwischenraum (Treibhauseffekt), besonders mit innenliegendem Sonnenschutz, hohe Temperaturbelastung für Glas und Rahmen.\n- **Außenkondensat**: Durch die sehr gute Dämmung bleibt die äußerste Scheibe sehr kalt, morgens kann sich außen Tauwasser bilden (optisch störend, unschädlich).\nFazit: technisch möglich, aber bauphysikalisch und wirtschaftlich selten sinnvoll. Besser innen Isolierglas, außen Einfachglas.",
+  "source": "Baukonstruktion und Ausbau PM 11 · Fenster · Frage 81",
+  "sketch": false
+ },
+ {
+  "id": "ba082",
+  "path": "ausbau",
+  "category": "Fenster",
+  "question": "Warum benötigt ein nach außen öffnendes Fenster im Regelfall keinen Wetterschenkel?",
+  "answer": "Beim nach außen öffnenden Fenster liegt der Flügel **außen auf dem Blendrahmen** und überdeckt den Falz:\n- Regenwasser läuft über die Außenfläche des Flügels **direkt über die Rahmenkante nach außen** ab, ohne in den Falz zu gelangen. Der untere Flügelfries mit Tropfkante wirkt selbst wie ein Wetterschenkel.\n- **Winddruck presst den Flügel gegen den Rahmen**, die Fuge wird bei Sturm also dichter.\n- Der Falz liegt geschützt raumseitig hinter dem Flügel.\nBeim nach innen öffnenden Fenster liegt die Fuge dagegen außen offen. Wasser würde in den unteren Falz laufen, deshalb braucht es dort den Wetterschenkel bzw. eine Regenschutzschiene.",
+  "source": "Baukonstruktion und Ausbau PM 11 · Fenster · Frage 82",
+  "sketch": false
+ },
+ {
+  "id": "ba083",
+  "path": "ausbau",
+  "category": "Fenster",
+  "question": "Sie wollen dem Bauherrn eine Entscheidungsgrundlage für die Auswahl eines Fenstersystems geben. Welche Vor- bzw. Nachteile sehen Sie bei Holz-, Kunststoff- und Holz-Aluminium-Fenstern im Vergleich?",
+  "answer": "**Holzfenster**:\n- Vorteile: natürliche, warme Optik, gute Wärmedämmung des Rahmens, nachwachsender Rohstoff, reparier- und überarbeitbar, schlanke Profile möglich.\n- Nachteile: **Wartung** (Anstrich alle paar Jahre) wegen Bewitterung, Quellen und Schwinden.\n**Kunststofffenster** (PVC, Mehrkammerprofil):\n- Vorteile: **günstig**, pflegeleicht, gute Wärmedämmung.\n- Nachteile: Stahlaussteifung nötig, breitere Profile, große Wärmedehnung, Optik weniger hochwertig, Herstellung und Entsorgung ökologisch schwächer, kaum reparierbar.\n**Holz-Aluminium-Fenster**:\n- Vorteile: innen **Holz** (Behaglichkeit, Dämmung), außen hinterlüftete **Aluminium-Wetterschale**, also **wartungsarm, langlebig**, farbig beschichtbar.\n- Nachteile: **teuer**, Materialmix erschwert das Recycling, Aluminium hat eine hohe Graue Energie.\nEntscheidungskriterien: Budget, Wartungsbereitschaft, Gestaltung, Lebenszykluskosten und Ökobilanz, Bewitterung des Standorts.",
+  "source": "Baukonstruktion und Ausbau PM 11 · Fenster · Frage 83",
+  "sketch": false
+ },
+ {
+  "id": "ba084",
+  "path": "ausbau",
+  "category": "Fenster",
+  "question": "Warum zeichnen sich in Pfosten-Riegel-Fassaden eingesetzte Drehkippflügel im Fassadenbild deutlich ab? Wie wäre dieses (architektonisch unter Umständen nicht gewollte) Phänomen wirkungsvoll und bauphysikalisch richtig zu vermeiden?",
+  "answer": "Ursache: Ein Drehkippflügel braucht einen **eigenen Flügel- und Blendrahmen**, der in das Pfosten-Riegel-Feld eingesetzt wird. Dadurch\n- werden die **Profile im Öffnungsfeld deutlich breiter**,\n- liegt die **Glasebene zurückversetzt** bzw. die Scheibe ist kleiner,\n- unterscheiden sich Spiegelung, Glasaufbau und Fugenbild von den Festverglasungen. Der Flügel wirkt als „Fenster im Fenster“.\nVermeidung:\n- **Flächenbündige Flügel mit verdeckt liegendem Flügelrahmen** (Structural-Glazing- bzw. Ganzglas-Einsatzelemente). Die Scheibe liegt in derselben Ebene wie die Festverglasung, außen sieht man nur Glas und gleiche Fugen.\n- Öffnungsart wählen, die keine sichtbaren Rahmen erfordert: **Parallel-Ausstellfenster** bzw. Senkklappfenster als Einsatzelement.\n- **Lüftung trennen**: Festverglasung im Sichtbereich, dazu schmale **opake Lüftungsflügel** bzw. Lüftungsklappen in Pfostenbreite.\nBauphysikalisch: Dichtungsebenen und **Entwässerung** des Einsatzelements an die Fassade anschließen (innen dicht, außen schlagregendicht), thermisch getrennte Profile, gleiche U-Werte bzw. keine Wärmebrücke am Einsatzrahmen, Statik der Beschläge für das Glasgewicht.",
+  "source": "Baukonstruktion und Ausbau PM 11 · Fenster · Frage 84",
+  "sketch": false
+ },
  {
   "id": "bs001",
   "path": "baustofftechnik",

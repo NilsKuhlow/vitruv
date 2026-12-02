@@ -11,3 +11,4 @@ desktop.ini
 # Tooling
 node_modules/
 .vscode/
+.claude/
