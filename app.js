@@ -19,6 +19,8 @@ const SEM_LIST = [...new Set(PATHS.map(p => p.semester || 0))].sort((a, b) => b 
 const semLabel = (n) => SEMESTERS[n] || (n ? `${n}. Semester` : 'Weitere Fächer');
 const semShort = (n) => n ? `${n}. Sem.` : 'Weitere';
 const pathsOfSem = (n) => PATHS.filter(p => (p.semester || 0) === n);
+const SUMMARIES = (window.SUMMARIES || []);   // Lesetexte: Zusammenfassung, Thesen, Begriffe
+const textById = (id) => SUMMARIES.find(s => s.id === id);
 let QUESTIONS = (window.QUESTIONS || []);
 const Q_BY_ID = {};
 
@@ -110,9 +112,13 @@ function ensureCards() {
 }
 
 /* ---------- queries ---------- */
-/* scope: null/'all' = alle, 'sem:3' = ein Semester, sonst Fach-ID */
+/* scope: null/'all' = alle, 'sem:3' = ein Semester, 'text:sonne' = ein Lesetext, sonst Fach-ID */
 function cardsOfPath(path) {
   if (!path || path === 'all') return QUESTIONS;
+  if (path.startsWith('text:')) {
+    const t = path.slice(5);
+    return QUESTIONS.filter(q => q.text === t);
+  }
   if (path.startsWith('sem:')) {
     const ids = new Set(pathsOfSem(+path.slice(4)).map(p => p.id));
     return QUESTIONS.filter(q => ids.has(q.path));
@@ -194,6 +200,7 @@ function showScreen(name) {
   if (name === 'stats') renderStats();
   if (name === 'browse') renderBrowse();
   if (name === 'exam') renderExamSetup();
+  if (name === 'texts') renderTexts();
   if (name === 'more') $('#exam-date-input').value = state.profile.examDate || '';
 }
 
@@ -236,6 +243,14 @@ function renderHome() {
           ${qs.length ? `<span class="subject-due ${due ? 'has-due' : ''}">${due ? due + ' fällig' : 'nichts fällig · ' + qs.length + ' Karten'}</span>` : ''}
         </span>`;
       list.appendChild(card);
+      const nTexts = SUMMARIES.filter(s => s.path === p.id).length;
+      if (nTexts) {
+        const read = document.createElement('button');
+        read.className = 'link-btn subject-read';
+        read.dataset.nav = 'texts';
+        read.textContent = 'Texte lesen und verstehen';
+        list.appendChild(read);
+      }
     });
   });
   $('#home-due').textContent = totalDue ? `${totalDue} Karten heute fällig` : 'Heute nichts fällig';
@@ -258,6 +273,55 @@ function renderExamCountdown() {
 function formatDate(s) {
   const [y, m, d] = s.split('-');
   return `${d}.${m}.${y}`;
+}
+
+/* ---------- Lesetexte ---------- */
+let currentText = null;
+
+function textProgress(id) {
+  const n = cardsOfPath('text:' + id).length;
+  return n ? `${knownCount('text:' + id)} von ${n} Karten sitzen` : '';
+}
+function renderTexts() {
+  $('#text-reader').hidden = true;
+  $('#text-index').hidden = false;
+  currentText = null;
+  const list = $('#text-list');
+  list.innerHTML = '';
+  SUMMARIES.forEach((s, i) => {
+    const b = document.createElement('button');
+    b.className = 'subject-card';
+    b.dataset.text = s.id;
+    b.innerHTML = `
+      <span class="subject-index">${String(i + 1).padStart(2, '0')}</span>
+      <span class="subject-body">
+        <span class="subject-name">${escapeHtml(s.title)}</span>
+        <span class="subject-desc">${escapeHtml([s.author, s.year, s.topic].filter(Boolean).join(' · '))}</span>
+        <span class="subject-due">${textProgress(s.id)}</span>
+      </span>`;
+    list.appendChild(b);
+  });
+}
+function openText(id, fromCard = false) {
+  const s = textById(id);
+  if (!s) return;
+  showScreen('texts');
+  currentText = id;
+  const i = SUMMARIES.indexOf(s);
+  const next = SUMMARIES[i + 1];
+  $('#text-index').hidden = true;
+  $('#text-reader').hidden = false;
+  $('#tr-topic').textContent = s.topic;
+  $('#tr-title').textContent = s.title;
+  $('#tr-meta').textContent = [s.author, s.year, s.pages === 'alle' ? '' : 'Reader S. ' + s.pages].filter(Boolean).join(' · ');
+  $('#tr-kern').textContent = s.kern;
+  renderAnswer($('#tr-summary'), s.summary.join('\n'));
+  $('#tr-thesen').innerHTML = s.thesen.map(t => `<li>${inlineMd(t)}</li>`).join('');
+  $('#tr-begriffe').innerHTML = s.begriffe.map(([b, e]) => `<dt>${escapeHtml(b)}</dt><dd>${inlineMd(e)}</dd>`).join('');
+  $('#tr-progress').textContent = textProgress(id);
+  $('#tr-back').hidden = !fromCard;
+  $('#tr-next').hidden = !next;
+  if (next) { $('#tr-next').dataset.text = next.id; $('#tr-next').textContent = 'Nächster Text: ' + next.title; }
 }
 
 /* ---------- learn session ---------- */
@@ -316,6 +380,7 @@ function renderCard() {
   const src = $('#lc-source');
   if (q.source) { src.hidden = false; src.textContent = q.source; } else src.hidden = true;
   src.classList.add('is-hidden-until-reveal');
+  $('#lc-text').hidden = true;
 
   $('#reveal-btn').hidden = false;
   $('#grade-buttons').hidden = true;
@@ -335,6 +400,8 @@ function revealAnswer() {
   const q = Q_BY_ID[id];
   $('#lc-answer').hidden = false;
   $('#lc-source').hidden = !q.source;
+  $('#lc-text').hidden = !textById(q.text);
+  $('#lc-text').dataset.text = q.text || '';
   $('#reveal-btn').hidden = true;
   $('#grade-buttons').hidden = false;
 }
@@ -535,6 +602,8 @@ function openDetail(id) {
   $('#bd-question').textContent = q.question;
   $('#bd-sketch').hidden = !q.sketch;
   renderAnswer($('#bd-answer'), q.answer);
+  $('#bd-text').hidden = !textById(q.text);
+  $('#bd-text').dataset.text = q.text || '';
   const src = $('#bd-source');
   if (q.source) { src.hidden = false; src.textContent = q.source; } else src.hidden = true;
   updateBookmarkBtn($('#bd-bookmark'), c.bookmarked);
@@ -708,6 +777,8 @@ function bindEvents() {
     }
     const semL = e.target.closest('[data-semlearn]');
     if (semL) { startSession('sem:' + semL.dataset.semlearn, 'due'); return; }
+    const txt = e.target.closest('[data-text]');
+    if (txt) { $('#browse-detail').hidden = true; openText(txt.dataset.text, txt.id === 'lc-text'); return; }
     const subj = e.target.closest('.subject-card');
     if (subj && !subj.disabled) { startSession(subj.dataset.path, 'due'); return; }
 
@@ -787,6 +858,9 @@ function handleAction(a) {
     case 'mix': startSession('all', 'mix'); break;
     case 'learn-marked': startSession('all', 'marked'); break;
     case 'learn-ahead': startSession(session?.scope || 'all', 'ahead'); break;
+    case 'text-back': showScreen('learn'); break;
+    case 'text-learn':
+      startSession('text:' + currentText, dueList('text:' + currentText).length ? 'due' : 'ahead'); break;
     case 'exam': showScreen('exam'); break;
     case 'exam-start': startExam(); break;
     case 'exam-quit': renderExamSetup(); break;

@@ -33,6 +33,7 @@
     <ul class="menu">
       <li><a href="#" class="nav-link" data-nav="home">start</a></li>
       <li><a href="#" class="nav-link" data-nav="learn">lernen</a></li>
+      <li><a href="#" class="nav-link" data-nav="texts">texte</a></li>
       <li><a href="#" class="nav-link" data-nav="browse">suche</a></li>
       <li><a href="#" class="nav-link" data-nav="stats">statistik</a></li>
       <li><a href="#" class="nav-link" data-nav="more">mehr</a></li>
@@ -103,6 +104,7 @@
           <h2 id="lc-question" class="flashcard-question"></h2>
           <div id="lc-answer" class="flashcard-answer" aria-live="polite" aria-atomic="true" hidden></div>
           <p id="lc-source" class="flashcard-source mono" hidden></p>
+          <button id="lc-text" class="link-btn text-link" hidden>Zusammenfassung lesen</button>
         </div>
       </article>
 
@@ -115,6 +117,41 @@
         </div>
       </div>
       <p class="learn-hint small">Leertaste: aufdecken · 1 / 2 / 3: einschätzen · M: merken</p>
+    </div>
+  </section>
+
+  <!-- ============ TEXTE ============ -->
+  <section class="screen" data-screen="texts">
+    <div class="wrap">
+      <div id="text-index">
+        <h1 class="title">Texte</h1>
+        <p class="meta">Städtebau II · Reader</p>
+        <p class="text">Jeden Text erst als Zusammenfassung lesen, dann die Hauptthesen
+          im Kopf wiederholen und zum Schluss abfragen lassen.</p>
+        <div id="text-list" class="subject-list text-list"></div>
+      </div>
+
+      <article id="text-reader" class="reader" hidden>
+        <div class="reader-nav">
+          <button id="tr-back" class="btn--ghost learn-exit" data-action="text-back" hidden>Zurück zur Karte</button>
+          <button class="btn--ghost learn-exit" data-nav="texts">Alle Texte</button>
+        </div>
+        <p id="tr-topic" class="label"></p>
+        <h1 id="tr-title" class="reader-title"></h1>
+        <p id="tr-meta" class="small"></p>
+        <p id="tr-kern" class="reader-kern"></p>
+        <h2 class="label">Zusammenfassung</h2>
+        <div id="tr-summary" class="flashcard-answer"></div>
+        <h2 class="label">Hauptthesen</h2>
+        <ol id="tr-thesen" class="reader-thesen"></ol>
+        <h2 class="label">Begriffe</h2>
+        <dl id="tr-begriffe" class="reader-begriffe"></dl>
+        <div class="home-actions reader-actions">
+          <button class="btn btn--primary" data-action="text-learn">Diesen Text abfragen</button>
+          <span id="tr-progress" class="small"></span>
+        </div>
+        <button id="tr-next" class="link-btn text-link" hidden></button>
+      </article>
     </div>
   </section>
 
@@ -213,6 +250,7 @@
             <h2 id="bd-question" class="flashcard-question"></h2>
             <div id="bd-answer" class="flashcard-answer"></div>
             <p id="bd-source" class="flashcard-source mono" hidden></p>
+            <button id="bd-text" class="link-btn text-link" hidden>Zusammenfassung lesen</button>
           </div>
         </article>
       </div>

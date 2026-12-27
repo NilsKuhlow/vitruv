@@ -12,7 +12,8 @@ seltener, was wackelt, öfter.
 | 3 | Baukonstruktion und Ausbau | Treppen, Ausbau, Türen, Fenster (PM 11) | 84 |
 | 3 | Gebäudeklimatik + Energie II | Wärmeschutz, Sanierung, Anlagentechnik | noch leer |
 | 3 | Baurecht | BauNVO, Bauplanungsrecht | noch leer |
-| 3 | Städtebau + Gebäudelehre II | Quartier, Entwurf, Landschaft | noch leer |
+| 3 | Städtebau II | Reader: 26 Texte mit Zusammenfassung, Thesen, Begriffen | 153 |
+| 3 | Gebäudelehre II | Theater, Museum, Bibliothek, Bildung, übergreifend | 59 |
 | 2 | Baustofftechnik | Materialkunde und Bauphysik | 70 |
 | 2 | Baukonstruktion | Tragwerk, Konstruktion, Detail | 111 |
 | 2 | Gebäudelehre | Entwurf, Typologie, Wohnungsbau | 30 |
@@ -31,6 +32,8 @@ Fächer eines Semesters zusammen.
   *Gewusst* schiebt eine Karte eine Box höher, *Nicht gewusst* zurück in Box 1.
 - **Prüfungsmodus:** feste Kartenzahl am Stück, am Ende Selbsteinschätzung und
   Schulnote.
+- **Texte:** Lesetexte des Readers Städtebau II als Zusammenfassung mit
+  Kernaussage, Hauptthesen und Begriffen; jeder Text lässt sich einzeln abfragen.
 - **Suche & Lesezeichen**, **Statistik** mit Streak, Boxenverteilung und
   30-Tage-Aktivität, **Prüfungs-Countdown**.
 - **PWA:** installierbar, funktioniert offline, Fortschritt bleibt lokal.
@@ -49,7 +52,7 @@ index.html        App-Shell, alle Screens
 styles.css        Raster und Komponenten im Stil von nilskuhlow.com
 colors_and_type.css  Tokens (Palette, Typo, Abstände)
 app.js            Zustand, Leitner-Logik, Navigation, Statistik
-data.js           Fragendatenbank (window.PATHS + window.QUESTIONS)
+data.js           Fragendatenbank (window.PATHS, window.QUESTIONS, window.SUMMARIES)
 sw.js             Service Worker (App-Shell-Cache, data.js stale-while-revalidate)
 manifest.json     PWA-Manifest
 icons/            App-Icons (PNG)
@@ -75,16 +78,20 @@ Neue Karten in `data.js` im Array `window.QUESTIONS` ergänzen. Schema:
   question: "…",
   answer: "Fließtext. \n für Umbruch, '- ' für Stichpunkte, **fett**.",
   source: "Baustofftechnik · Bindemittel · Frage 1",
-  sketch: false                // true, wenn eine Skizze gefragt ist
+  sketch: false,               // true, wenn eine Skizze gefragt ist
+  text: "sieverts"             // optional: id des Lesetexts aus window.SUMMARIES
 }
 ```
 
 Fächer stehen in `window.PATHS` mit `{ id, name, desc, semester }`, die
-Semester-Überschriften in `window.SEMESTERS`. Gebäudeklimatik, Baurecht und
-Städtebau + Gebäudelehre II sind als Fächer des 3. Semesters angelegt, aber
-noch ohne Fragen. Sobald Material vorliegt, einfach Karten mit dem passenden
+Semester-Überschriften in `window.SEMESTERS`. Gebäudeklimatik und Baurecht
+sind als Fächer des 3. Semesters angelegt, aber noch ohne Fragen. Sobald Material vorliegt, einfach Karten mit dem passenden
 `path` ergänzen. Ein neues Semester bekommt eine Zeile in `SEMESTERS` und
 Fächer mit `semester: <Nr>`.
+
+Lesetexte stehen in `window.SUMMARIES` mit `{ id, author, title, year, pages,
+topic, kern, summary[], thesen[], begriffe[[Begriff, Erklärung]], path }`. Es sind
+Zusammenfassungen in eigenen Worten, die Originaltexte werden nicht mitgeliefert.
 
 Fragen, die im Katalog auf eine Abbildung verweisen, beschreiben die Abbildung
 in Worten („Abbildung: …“). Buchabbildungen werden bewusst nicht mitgeliefert.

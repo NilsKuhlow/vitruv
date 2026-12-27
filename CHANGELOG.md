@@ -3,6 +3,22 @@
 Format nach [Keep a Changelog](https://keepachangelog.com/de/1.1.0/),
 Versionierung nach [SemVer](https://semver.org/lang/de/).
 
+## [0.4.0] – 2026-12-27 (Städtebau II und Gebäudelehre II)
+
+### Hinzugefügt
+- Fach **Städtebau II** mit **153 Karten** zum Reader: je Text Kernaussage und
+  Hauptthesen, Begriffe und Verständnisfragen, dazu Vergleiche zwischen Texten.
+- Menüpunkt **Texte**: 26 Texte und ein Überblick als Zusammenfassung mit
+  Kernaussage, Hauptthesen und Begriffen; „Diesen Text abfragen“ startet genau
+  dessen Karten, aus der Karte führt ein Link zurück zur Zusammenfassung.
+- Fach **Gebäudelehre II** mit **59 Karten**: Theater, Museum, Bibliothek,
+  Bildung, typologieübergreifend. Fünf Fragen zu fehlenden Abbildungen sind mit
+  „Annahme“ gekennzeichnet.
+
+### Geändert
+- Das leere Sammelfach „Städtebau + Gebäudelehre II“ ist in zwei Fächer geteilt.
+- Service Worker Cache `vitruv-v7`, `data.js` gehört jetzt zur App-Shell.
+
 ## [0.3.1] – 2026-12-02
 
 ### Geändert

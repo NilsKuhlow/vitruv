@@ -228,6 +228,26 @@ body { -webkit-tap-highlight-color: transparent; }
 .grade { padding: 12px 8px; }
 .learn-hint { margin-top: var(--s-3); }
 
+/* ── Lesetexte ─────────────────────────────────────────────── */
+.subject-read { align-self: flex-start; margin: 0 0 var(--s-2) calc(2.5 * var(--t-body)); }
+.text-list { margin-top: var(--s-4); }
+.text-list .subject-due { display: block; margin-top: 2px; }
+.text-link { margin-top: var(--s-2); align-self: flex-start; text-align: left; white-space: normal; text-transform: none; }
+.reader { max-width: 34em; }
+.reader-nav { display: flex; gap: var(--s-3); }
+.reader .label { margin: var(--s-5) 0 0; }
+.reader-title { margin: var(--s-2) 0 var(--s-1); font-size: var(--t-q); font-weight: 400; line-height: 1.25; text-transform: none; overflow-wrap: break-word; }
+.reader-kern { margin: var(--s-4) 0 0; padding-left: var(--s-3); border-left: 1px solid var(--accent); font-size: var(--t-read); line-height: 1.55; font-weight: 600; }
+.reader .flashcard-answer { margin-top: var(--s-2); }
+.reader .flashcard-answer p { margin-bottom: 0.9em; }
+.reader-thesen { margin: var(--s-2) 0 0; padding: 0; list-style: none; counter-reset: these; font-size: var(--t-read); line-height: 1.55; }
+.reader-thesen li { position: relative; padding-left: 1.8em; margin-bottom: 0.5em; counter-increment: these; }
+.reader-thesen li::before { content: counter(these); position: absolute; left: 0; color: var(--grey); }
+.reader-begriffe { margin: var(--s-2) 0 0; font-size: var(--t-read); line-height: 1.55; }
+.reader-begriffe dt { font-weight: 600; }
+.reader-begriffe dd { margin: 0 0 0.7em; }
+.reader-actions { align-items: center; margin: var(--s-5) 0 var(--s-2); }
+
 /* ── Prüfung ───────────────────────────────────────────────── */
 .field { border: 0; padding: 0; margin: var(--s-4) 0; }
 .field legend { margin-bottom: var(--s-2); padding: 0; }

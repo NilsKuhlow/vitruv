@@ -1,5 +1,5 @@
 /* Vitruv service worker — offline app shell + stale-while-revalidate for data. */
-const CACHE = 'vitruv-v6';
+const CACHE = 'vitruv-v7';
 
 const APP_SHELL = [
   './',
@@ -7,6 +7,7 @@ const APP_SHELL = [
   'styles.css',
   'colors_and_type.css',
   'app.js',
+  'data.js',
   'manifest.json',
   'icon.svg',
   'icons/icon-192.png',
